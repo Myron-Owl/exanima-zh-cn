@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include <math.h>
 
 typedef struct { uint32_t codepoint,page,x,y,width,height; int32_t bearing_x,bearing_y,advance_64; } Glyph;
 typedef struct { char *source; uint32_t *points; size_t count,length; uint64_t hash; uint32_t source_rva; } Translation;
@@ -18,6 +19,17 @@ static GLuint textures[64];
 static HGLRC texture_context;
 static ZhLogger write_log;
 static BOOL texture_failure, draw_logged;
+typedef struct {uint32_t width,height,offset,bytes;} MenuPage;
+typedef struct {char source[16];uint32_t page,x,y,width,height,ink_x,ink_y,ink_width,ink_height;} MenuSprite;
+_Static_assert(sizeof(MenuSprite)==52,"Menu sprite ABI");
+static unsigned char *menu_data;
+static MenuPage *menu_pages;
+static MenuSprite *menu_sprites;
+static uint32_t menu_page_count,menu_count;
+static GLuint menu_textures[4];
+static HGLRC menu_context;
+static BOOL menu_texture_failure;
+static uint32_t menu_logged;
 static ZhEngineLayout engine_layout={
     0x496650,0x1f6c00,0x1f6f10,0x1f6de0,0x1f6ca0,0x1f6e60,0x58ac20,0x5ae0d0,0x5aad00,
     NULL,0,FALSE
@@ -90,6 +102,57 @@ static unsigned char *read_asset(HMODULE module,const wchar_t *relative,DWORD li
     }
     CloseHandle(file);return data;
 }
+static void load_menu_art(HMODULE module) {
+    static const char *names[]={"BEGIN","CONTINUE","ARENA","MANUAL","SETTINGS","EXIT","NEW CAREER","PRACTICE","BACK","VERSUS","NEW GAME","FORFEIT","NOVICE","EXPERT"};
+    if(menu_data) return;
+    DWORD size=0;unsigned char *data=read_asset(module,L"ExanimaZh\\menu\\menu.zhm",32*1024*1024,&size);
+    if(!data) {write_log("Menu artwork unavailable; decorative menu uses original text.");return;}
+    uint32_t header[6];BOOL valid=size>=24;
+    if(valid) {
+        memcpy(header,data,24);
+        valid=!memcmp(data,"ZHM1",4) && header[1]==2 && header[2]>=1 && header[2]<=4 &&
+            header[3]==14 && header[4]==sizeof(MenuSprite) && header[5]==sizeof(MenuPage) &&
+            24+(uint64_t)header[2]*sizeof(MenuPage)+14*sizeof(MenuSprite)<=size;
+    }
+    MenuPage *pages=NULL;MenuSprite *sprites=NULL;
+    if(valid) {
+        pages=(MenuPage*)(data+24);sprites=(MenuSprite*)(data+24+header[2]*sizeof(MenuPage));
+        uint64_t expected=24+header[2]*sizeof(MenuPage)+14*sizeof(MenuSprite);
+        for(uint32_t i=0;i<header[2];i++) {
+            MenuPage *p=pages+i;uint64_t bytes=(uint64_t)p->width*p->height*4;
+            if(p->width<64 || p->width>4096 || p->height<64 || p->height>4096 ||
+               p->bytes!=bytes || p->offset!=expected || bytes>size || expected>size-bytes) {valid=FALSE;break;}
+            expected+=bytes;
+        }
+        if(expected!=size) valid=FALSE;
+    }
+    if(valid) for(size_t i=0;i<14;i++) {
+        MenuSprite *s=sprites+i;size_t n=strlen(names[i]);
+        if(s->page>=header[2]) {valid=FALSE;break;}
+        MenuPage *p=pages+s->page;
+        if(memcmp(s->source,names[i],n+1) || s->x>=p->width || s->y>=p->height ||
+           !s->width || !s->height || s->width>p->width-s->x || s->height>p->height-s->y ||
+           s->ink_x>=s->width || s->ink_y>=s->height || !s->ink_width || !s->ink_height ||
+           s->ink_width>s->width-s->ink_x || s->ink_height>s->height-s->ink_y) {valid=FALSE;break;}
+        unsigned visible=0;const unsigned char *pixels=data+p->offset;
+        for(uint32_t y=0;y<s->ink_height && visible<16;y++) for(uint32_t x=0;x<s->ink_width && visible<16;x++)
+            if(pixels[((size_t)(s->y+s->ink_y+y)*p->width+s->x+s->ink_x+x)*4+3]>=128) visible++;
+        if(visible<16) {valid=FALSE;break;}
+    }
+    if(!valid) {free(data);write_log("Invalid menu artwork; decorative menu uses original text.");return;}
+    menu_data=data;menu_pages=pages;menu_sprites=sprites;menu_page_count=header[2];menu_count=14;
+    write_log("Menu artwork ready: %u exact labels, %u RGBA pages.",menu_count,menu_page_count);
+}
+BOOL zh_menu_art_ready(void) {return menu_data && menu_count==14;}
+static const MenuSprite *find_menu_sprite(const char *source) {
+    if(!source || !zh_menu_art_ready()) return NULL;
+    int64_t length;memcpy(&length,source-8,8);
+    if(length<=0 || length>=16) return NULL;
+    for(uint32_t i=0;i<menu_count;i++)
+        if((size_t)length==strlen(menu_sprites[i].source) && !memcmp(source,menu_sprites[i].source,(size_t)length)) return menu_sprites+i;
+    return NULL;
+}
+BOOL zh_menu_has_label(const char *source) {return find_menu_sprite(source)!=NULL;}
 static const Glyph *find_glyph(uint32_t codepoint) {
     size_t low=0,high=glyph_count;
     while(low<high) {size_t mid=(low+high)/2; if(glyphs[mid].codepoint<codepoint) low=mid+1;else high=mid;}
@@ -472,6 +535,7 @@ BOOL zh_load(HMODULE module,unsigned char *image,ZhLogger logger) {
         if(strstr(row->source,"{Actor[") && strstr(row->source,"].Name}")) {if(actor_count==256) return FALSE;actor_templates[actor_count++]=row;}
         if(!strncmp(row->source,"@format:",8)) {if(message_count==128) return FALSE;message_templates[message_count++]=row;}
     }
+    load_menu_art(module);
     write_log("Unicode assets ready: %zu translations, %u glyphs, %u pages; rendering awaits a matching label.",dictionary_count,glyph_count,page_count);
     return TRUE;
 }
@@ -540,6 +604,61 @@ static BOOL upload_textures(void) {
     if(ok) texture_context=context;else texture_failure=TRUE;
     write_log("Unicode texture upload: %s, context=%p",ok?"OK":"FAILED - English fallback",context);
     return ok;
+}
+static BOOL upload_menu_texture(void) {
+    HGLRC context=wglGetCurrentContext();
+    if(!context || menu_texture_failure || !zh_menu_art_ready()) return FALSE;
+    if(menu_context==context && menu_textures[0]) return TRUE;
+    if(!upload_textures()) return FALSE; // initialize the existing verified GL entry points
+    BindBufferFn bind_buffer=(BindBufferFn)(void*)wglGetProcAddress("glBindBuffer");
+    if(!bind_buffer) return FALSE;
+    GLint active,bound,pbo,unpack,row,skip_rows,skip_pixels;
+    glGetIntegerv(0x84e0,&active);active_texture(0x84c0);
+    glGetIntegerv(GL_TEXTURE_BINDING_2D,&bound);glGetIntegerv(0x88ef,&pbo);
+    glGetIntegerv(GL_UNPACK_ALIGNMENT,&unpack);glGetIntegerv(GL_UNPACK_ROW_LENGTH,&row);
+    glGetIntegerv(GL_UNPACK_SKIP_ROWS,&skip_rows);glGetIntegerv(GL_UNPACK_SKIP_PIXELS,&skip_pixels);
+    bind_buffer(0x88ec,0);glPixelStorei(GL_UNPACK_ALIGNMENT,1);glPixelStorei(GL_UNPACK_ROW_LENGTH,0);
+    glPixelStorei(GL_UNPACK_SKIP_ROWS,0);glPixelStorei(GL_UNPACK_SKIP_PIXELS,0);
+    glGenTextures(menu_page_count,menu_textures);BOOL ok=TRUE;
+    for(uint32_t i=0;i<menu_page_count;i++) {
+        MenuPage *p=menu_pages+i;glBindTexture(GL_TEXTURE_2D,menu_textures[i]);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,0x812f);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,0x812f);
+        glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,p->width,p->height,0,GL_RGBA,GL_UNSIGNED_BYTE,menu_data+p->offset);
+        GLint width=0;glGetTexLevelParameteriv(GL_TEXTURE_2D,0,GL_TEXTURE_WIDTH,&width);
+        if(width!=(GLint)p->width || !menu_textures[i]) ok=FALSE;
+    }
+    glBindTexture(GL_TEXTURE_2D,bound);glPixelStorei(GL_UNPACK_ALIGNMENT,unpack);glPixelStorei(GL_UNPACK_ROW_LENGTH,row);
+    glPixelStorei(GL_UNPACK_SKIP_ROWS,skip_rows);glPixelStorei(GL_UNPACK_SKIP_PIXELS,skip_pixels);
+    bind_buffer(0x88ec,pbo);active_texture(active);
+    if(ok) menu_context=context;else menu_texture_failure=TRUE;
+    write_log("Menu texture upload: %s.",ok?"OK":"FAILED - original menu fallback");return ok;
+}
+BOOL zh_draw_menu(const char *source,float x,float y,int original_width,int quad_height) {
+    const MenuSprite *s=find_menu_sprite(source);
+    if(!s || !image_base || !isfinite(x) || !isfinite(y) || original_width<=0 || original_width>8192 ||
+       quad_height<=0 || quad_height>1024 || !upload_menu_texture()) return FALSE;
+    // Reference title glyphs have their main strokes at y=29..102 in a 128px cell.
+    // Preserve aspect ratio and center inside the unchanged original hit rectangle.
+    float scale=(quad_height*(73.f/128.f))/s->ink_height;
+    float left=x+original_width*.5f-s->ink_width*scale*.5f-s->ink_x*scale;
+    float top=y-quad_height*(62.5f/128.f)-s->ink_height*scale*.5f-s->ink_y*scale;
+    float right=left+s->width*scale,bottom=top+s->height*scale;
+    MenuPage *p=menu_pages+s->page;
+    float u=(float)s->x/p->width,v=(float)s->y/p->height;
+    float u2=(float)(s->x+s->width)/p->width,v2=(float)(s->y+s->height)/p->height;
+    void (*begin)(void)=(void*)(image_base+engine_layout.begin);
+    void (*end)(void)=(void*)(image_base+engine_layout.end);
+    void (*uv)(float,float)=(void*)(image_base+engine_layout.uv);
+    void (*vertex)(float,float)=(void*)(image_base+engine_layout.vertex);
+    GLint active,bound;glGetIntegerv(0x84e0,&active);active_texture(0x84c0);glGetIntegerv(GL_TEXTURE_BINDING_2D,&bound);
+    glBindTexture(GL_TEXTURE_2D,menu_textures[s->page]);begin();
+    uv(u,v);vertex(left,top);uv(u,v2);vertex(left,bottom);uv(u2,v2);vertex(right,bottom);uv(u2,v);vertex(right,top);end();
+    glBindTexture(GL_TEXTURE_2D,bound);active_texture(active);
+    // The caller's shader/tint already implements disabled/hover states. Do not change it.
+    uint32_t bit=1u<<(s-menu_sprites);
+    if(!(menu_logged&bit)) {write_log("Chinese menu sprite submitted: %s; original width and click layout preserved.",s->source);menu_logged|=bit;}
+    return TRUE;
 }
 static BOOL draw_row(const Translation *row,float x,float y,BOOL batched,float max_width,float *right) {
     if(!row || !image_base) return FALSE;

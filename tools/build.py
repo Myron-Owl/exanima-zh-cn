@@ -14,9 +14,10 @@ COMPILE_STEPS = (
     'compile_item_names.py', 'compile_core.py', 'compile_ui_supplement.py',
     'compile_controller_manual.py', 'compile_maps.py', 'compile_runtime.py',
 )
-BUILD_STEPS = ('build_native.py', 'build_font_atlas.py', 'stage_preview.py')
+BUILD_STEPS = ('build_native.py', 'build_font_atlas.py', 'compile_menu_art.py', 'stage_preview.py')
 VERIFY_STEPS = ('generate_version_profiles.py', 'verify_proxy.py', 'audit_batch.py',
-                'verify_font_coverage.py', 'verify_translations.py', 'verify_render_state.py', 'verify_compatibility.py')
+                'verify_font_coverage.py', 'verify_translations.py', 'verify_render_state.py', 'verify_compatibility.py',
+                'verify_menu_detection.py','verify_menu_art.py')
 
 
 def read_json(path):
@@ -50,7 +51,9 @@ def check_inputs(zig):
                 'native/proxy_verify.c', 'native/proxy_import_probe.c',
                 'native/version_profiles.h', 'native/compatibility.c', 'native/compatibility.h',
                 'native/compatibility_verify.c', 'native/runtime_compat_verify.c', 'native/compatibility_contract.h', 'tools/compile_compatibility.py',
-                'data/versions.json', 'data/compatibility.json', 'release/README.txt']
+                'data/versions.json', 'data/compatibility.json', 'release/README.txt',
+                'assets/menu/menu-art.json','assets/menu/menu-zh-metal-v2.png','assets/menu/menu-zh-extra.png',
+                'native/menu_detection_verify.c','native/menu_art_verify.c']
     required += ['tools/' + name for name in (*COMPILE_STEPS, *BUILD_STEPS, *VERIFY_STEPS,
                                              'verify_game_version.py', 'package_m1.py', 'font_cmap.py')]
     for relative in required:
@@ -134,7 +137,7 @@ def main():
             elif step == 'generate_version_profiles.py':
                 command += ['--check']
             subprocess.run(command, cwd=ROOT, env=env, check=True)
-        print('Build complete: dist/Exanima-zh-CN-0.9.5.2f-Steam.zip and its .sha256 file.')
+        print('Build complete: dist/Exanima-zh-CN-0.9.5.2g-Steam.zip and its .sha256 file.')
         print('Automated checks passed. This does not replace visual verification in the game.')
         return 0
     except (OSError, ValueError, RuntimeError, ImportError, subprocess.CalledProcessError) as error:

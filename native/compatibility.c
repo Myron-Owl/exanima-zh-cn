@@ -408,3 +408,139 @@ BOOL zh_auto_verify_loaded(const unsigned char *file,size_t file_size,const unsi
     }
     return TRUE;
 }
+
+/* The separately optional title renderer is not part of the immutable 22-function
+ * text contract. Validate its complete reviewed bodies and reference roles before
+ * offering its location; this module never installs the hook or writes memory. */
+#ifndef ZH_MENU_TEST_DRAW_HASH
+#define ZH_MENU_TEST_DRAW_HASH "5e06e1bd74b134e7c548945e5dce882fd83d352dde7db6e4501432a1ed254b24"
+#endif
+#ifndef ZH_MENU_TEST_WIDTH_HASH
+#define ZH_MENU_TEST_WIDTH_HASH "4f96a0b3b5ee75b356940bf638a09492ee069b6a1c7aac279c9c1af06094381f"
+#endif
+typedef struct { uint16_t offset; unsigned char kind; uint32_t value; } MenuReference;
+enum { MENU_PARAM, MENU_CALL, MENU_CONSTANT };
+static const unsigned char menu_draw_anchor[16]={0x53,0x57,0x56,0x41,0x54,0x48,0x8d,0x64,0x24,0x98,0x66,0x0f,0x7f,0x74,0x24,0x20};
+static const unsigned char menu_width_anchor[16]={0x31,0xc0,0x48,0x89,0xca,0x48,0x85,0xc9,0x74,0x04,0x48,0x8b,0x52,0xf8,0x83,0xfa};
+/* Only the four-byte RIP/call displacements below are ignored. Branches, field
+ * offsets, operand registers, instructions and every other byte remain hashed. */
+static const MenuReference menu_draw_references[]={
+    {51,MENU_PARAM,32},{60,MENU_CALL,0},{115,MENU_PARAM,24},
+    {155,MENU_CONSTANT,0x40800000},{167,MENU_CONSTANT,0x3e800000},
+    {183,MENU_CONSTANT,0x3e000000},{191,MENU_CONSTANT,0x3f600000},
+    {211,MENU_PARAM,4},{220,MENU_CALL,2},{228,MENU_PARAM,12},
+    {244,MENU_CALL,3},{257,MENU_CALL,2},{269,MENU_CALL,3},
+    {281,MENU_PARAM,0},{290,MENU_CALL,2},{298,MENU_PARAM,8},
+    {311,MENU_CALL,3},{323,MENU_PARAM,4},{335,MENU_PARAM,0},
+    {340,MENU_CALL,2},{348,MENU_PARAM,12},{364,MENU_PARAM,8},
+    {373,MENU_CALL,3},{388,MENU_PARAM,0},{417,MENU_CALL,1}
+};
+static const MenuReference menu_width_references[]={
+    {48,MENU_PARAM,24},{60,MENU_PARAM,0},{82,MENU_PARAM,40}
+};
+static BOOL menu_body_hash(const Image *image,BCRYPT_ALG_HANDLE alg,uint32_t rva,uint32_t length,
+                          const MenuReference *refs,size_t count,const char *expected) {
+    unsigned char buffer[463],digest[32];char hex[65];
+    const unsigned char *code=read_rva(image,rva,length);
+    if(!code || length>sizeof(buffer)) return FALSE;
+    memcpy(buffer,code,length);
+    for(size_t i=0;i<count;i++) {
+        if(refs[i].offset>length-4) return FALSE;
+        memset(buffer+refs[i].offset,0,4);
+    }
+    if(!hash(alg,buffer,length,digest)) return FALSE;
+    for(size_t i=0;i<32;i++) sprintf(hex+2*i,"%02x",digest[i]);
+    return !strcmp(hex,expected);
+}
+static uint32_t menu_target(const Image *image,uint32_t rva,uint16_t offset) {
+    Reference ref={.offset=offset,.size=4,.end=(uint32_t)offset+4};
+    return ref_target(image,rva,&ref);
+}
+static BOOL menu_memory_equal(const unsigned char *loaded,uint32_t rva,const unsigned char *raw,size_t size) {
+    uintptr_t base=(uintptr_t)loaded;
+    if(rva>UINTPTR_MAX-base) return FALSE;
+    const unsigned char *address=(const unsigned char *)(base+rva);
+    return raw && readable_memory(address,size) && !memcmp(address,raw,size);
+}
+static BOOL menu_references_match(const Image *image,const unsigned char *loaded,uint32_t rva,
+                                  const MenuReference *refs,size_t count,uint32_t params,
+                                  const uint32_t calls[4],char *error,size_t error_size) {
+    for(size_t i=0;i<count;i++) {
+        uint32_t target=menu_target(image,rva,refs[i].offset);
+        if(!target) return fail(error,error_size,"menu reference outside executable");
+        if(refs[i].kind==MENU_PARAM) {
+            if(refs[i].value>image->image_size-params || target!=params+refs[i].value)
+                return fail(error,error_size,"menu parameter relationships changed");
+        } else if(refs[i].kind==MENU_CALL) {
+            if(refs[i].value>=4 || target!=calls[refs[i].value])
+                return fail(error,error_size,"menu helper call role changed");
+        } else {
+            const Section *literal_section=section(image,target,4);
+            const unsigned char *raw=read_rva(image,target,4);
+            if(!literal_section || literal_section->flags!=READABLE || !raw || u32(raw)!=refs[i].value)
+                return fail(error,error_size,"menu readonly literal changed");
+            if(loaded && !menu_memory_equal(loaded,target,raw,4))
+                return fail(error,error_size,"loaded menu literal changed");
+        }
+    }
+    return TRUE;
+}
+BOOL zh_menu_detect(const unsigned char *file,size_t file_size,const unsigned char *loaded,
+                    const ZhEngineLayout *layout,ZhMenuSites *sites,char *error,size_t error_size) {
+    if(error && error_size) error[0]=0;
+    Image image;
+    if(!file || !layout || !sites || file_size>64*1024*1024 || !parse_image(file,file_size,&image))
+        return fail(error,error_size,"menu executable layout unavailable");
+    const uint32_t calls[]={layout->begin,layout->end,layout->uv,layout->vertex};
+    for(size_t i=0;i<4;i++) {
+        const Section *s=section(&image,calls[i],1);
+        if(!s || s->flags!=(READABLE|EXECUTE)) return fail(error,error_size,"menu verified helper unavailable");
+        for(size_t j=0;j<i;j++) if(calls[i]==calls[j]) return fail(error,error_size,"menu helper roles collapsed");
+    }
+    BCRYPT_ALG_HANDLE alg=NULL;
+    if(BCryptOpenAlgorithmProvider(&alg,BCRYPT_SHA256_ALGORITHM,NULL,0)<0)
+        return fail(error,error_size,"menu SHA256 unavailable");
+    ZhMenuSites found={0};BOOL ok=FALSE;uint32_t draw_count=0,width_count=0;
+    const unsigned char *pdata=read_rva(&image,image.pdata,image.pdata_size);
+    const size_t draw_refs=sizeof(menu_draw_references)/sizeof(menu_draw_references[0]);
+    const size_t width_refs=sizeof(menu_width_references)/sizeof(menu_width_references[0]);
+    for(uint32_t at=0;at<image.pdata_size;at+=12) {
+        uint32_t start=u32(pdata+at),end=u32(pdata+at+4);
+        if(end-start!=463) continue;
+        const unsigned char *code=read_rva(&image,start,463);
+        if(!code || memcmp(code,menu_draw_anchor,sizeof(menu_draw_anchor)) ||
+           !menu_body_hash(&image,alg,start,463,menu_draw_references,draw_refs,ZH_MENU_TEST_DRAW_HASH)) continue;
+        found.draw_rva=start;
+        if(++draw_count>1) {fail(error,error_size,"ambiguous complete menu draw function");goto done;}
+    }
+    if(draw_count!=1) {fail(error,error_size,"complete menu draw function did not match");goto done;}
+    for(uint32_t n=0;n<image.section_count;n++) {
+        const Section *s=image.sections+n;
+        if(s->flags!=(READABLE|EXECUTE) || s->raw_size<89) continue;
+        const unsigned char *bytes=image.data+s->raw;
+        for(uint32_t offset=0;offset<=s->raw_size-89;offset++) {
+            if(memcmp(bytes+offset,menu_width_anchor,sizeof(menu_width_anchor))) continue;
+            uint32_t rva=s->rva+offset;
+            if(!function_boundary(&image,rva,89,FALSE) ||
+               !menu_body_hash(&image,alg,rva,89,menu_width_references,width_refs,ZH_MENU_TEST_WIDTH_HASH)) continue;
+            found.width_rva=rva;
+            if(++width_count>1) {fail(error,error_size,"ambiguous complete menu width function");goto done;}
+        }
+    }
+    if(width_count!=1) {fail(error,error_size,"complete menu width function did not match");goto done;}
+    if(found.width_rva<found.draw_rva+463 && found.draw_rva<found.width_rva+89) {
+        fail(error,error_size,"menu functions overlap");goto done;
+    }
+    found.params_rva=menu_target(&image,found.draw_rva,388);
+    const Section *params=section(&image,found.params_rva,0x50+256*2);
+    if(!params || params->flags!=(READABLE|0x80000000u)) {fail(error,error_size,"menu parameter storage unavailable");goto done;}
+    if(!menu_references_match(&image,loaded,found.draw_rva,menu_draw_references,draw_refs,found.params_rva,calls,error,error_size) ||
+       !menu_references_match(&image,loaded,found.width_rva,menu_width_references,width_refs,found.params_rva,calls,error,error_size)) goto done;
+    if(loaded && (!menu_memory_equal(loaded,found.draw_rva,read_rva(&image,found.draw_rva,463),463) ||
+                  !menu_memory_equal(loaded,found.width_rva,read_rva(&image,found.width_rva,89),89))) {
+        fail(error,error_size,"loaded menu function differs from verified file");goto done;
+    }
+    *sites=found;ok=TRUE;
+done:
+    BCryptCloseAlgorithmProvider(alg,0);return ok;
+}

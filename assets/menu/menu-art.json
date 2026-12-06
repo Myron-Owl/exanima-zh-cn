@@ -1,0 +1,264 @@
+{
+  "schema": 2,
+  "labels": [
+    {
+      "en": "BEGIN",
+      "zh": "开始",
+      "rect": [
+        255,
+        51,
+        581,
+        217
+      ],
+      "ink_rect": [
+        267,
+        63,
+        569,
+        205
+      ],
+      "page": 0
+    },
+    {
+      "en": "CONTINUE",
+      "zh": "继续",
+      "rect": [
+        256,
+        262,
+        578,
+        423
+      ],
+      "ink_rect": [
+        268,
+        274,
+        566,
+        411
+      ],
+      "page": 0
+    },
+    {
+      "en": "ARENA",
+      "zh": "竞技场",
+      "rect": [
+        180,
+        472,
+        658,
+        636
+      ],
+      "ink_rect": [
+        192,
+        484,
+        646,
+        624
+      ],
+      "page": 0
+    },
+    {
+      "en": "MANUAL",
+      "zh": "手册",
+      "rect": [
+        258,
+        671,
+        579,
+        831
+      ],
+      "ink_rect": [
+        270,
+        683,
+        567,
+        819
+      ],
+      "page": 0
+    },
+    {
+      "en": "SETTINGS",
+      "zh": "设置",
+      "rect": [
+        255,
+        863,
+        582,
+        1022
+      ],
+      "ink_rect": [
+        267,
+        875,
+        570,
+        1010
+      ],
+      "page": 0
+    },
+    {
+      "en": "EXIT",
+      "zh": "退出",
+      "rect": [
+        256,
+        1055,
+        578,
+        1217
+      ],
+      "ink_rect": [
+        268,
+        1067,
+        566,
+        1205
+      ],
+      "page": 0
+    },
+    {
+      "en": "NEW CAREER",
+      "zh": "新建生涯",
+      "rect": [
+        115,
+        1242,
+        732,
+        1406
+      ],
+      "ink_rect": [
+        127,
+        1254,
+        720,
+        1394
+      ],
+      "page": 0
+    },
+    {
+      "en": "PRACTICE",
+      "zh": "练习",
+      "rect": [
+        261,
+        1443,
+        575,
+        1608
+      ],
+      "ink_rect": [
+        273,
+        1455,
+        563,
+        1596
+      ],
+      "page": 0
+    },
+    {
+      "en": "BACK",
+      "zh": "返回",
+      "rect": [
+        258,
+        1653,
+        575,
+        1814
+      ],
+      "ink_rect": [
+        270,
+        1665,
+        563,
+        1802
+      ],
+      "page": 0
+    },
+    {
+      "en": "VERSUS",
+      "zh": "对战",
+      "page": 1,
+      "rect": [
+        345,
+        106,
+        761,
+        312
+      ],
+      "ink_rect": [
+        357,
+        118,
+        749,
+        300
+      ]
+    },
+    {
+      "en": "NEW GAME",
+      "zh": "新游戏",
+      "page": 1,
+      "rect": [
+        255,
+        367,
+        861,
+        572
+      ],
+      "ink_rect": [
+        267,
+        379,
+        849,
+        560
+      ]
+    },
+    {
+      "en": "FORFEIT",
+      "zh": "弃权",
+      "page": 1,
+      "rect": [
+        349,
+        618,
+        770,
+        829
+      ],
+      "ink_rect": [
+        361,
+        630,
+        758,
+        817
+      ]
+    },
+    {
+      "en": "NOVICE",
+      "zh": "新手",
+      "page": 1,
+      "rect": [
+        349,
+        877,
+        770,
+        1086
+      ],
+      "ink_rect": [
+        361,
+        889,
+        758,
+        1074
+      ]
+    },
+    {
+      "en": "EXPERT",
+      "zh": "专家",
+      "page": 1,
+      "rect": [
+        348,
+        1129,
+        771,
+        1343
+      ],
+      "ink_rect": [
+        360,
+        1141,
+        759,
+        1331
+      ]
+    }
+  ],
+  "generation": {
+    "tool": "built-in image_gen",
+    "date": "2026-12-06",
+    "style": "Original Exanima dark silver beveled menu lettering; simplified Chinese Song/Ming display text; transparent background",
+    "prompt_file": "GENERATION.txt"
+  },
+  "runtime": "RGBA sprite atlas; original text measurement, click regions, tint and hover behavior preserved",
+  "pages": [
+    {
+      "image": "menu-zh-metal-v2.png",
+      "image_sha256": "a9eb1946753892eb101bb7e449c4b13ab37f8f61bc22a8883a14563cccc4ae4d",
+      "width": 836,
+      "height": 1881
+    },
+    {
+      "image": "menu-zh-extra.png",
+      "image_sha256": "53a9298f091a5c3fe999e94fb649e559ba2bf5310414842b0ab6f989c6c26b51",
+      "width": 1122,
+      "height": 1402
+    }
+  ]
+}

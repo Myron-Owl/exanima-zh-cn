@@ -147,6 +147,35 @@ static CenteredFn original_center;
 static ClippedFn original_clip;
 static WidthFn original_width;
 static FontWidthFn original_font_width;
+static LabelFn original_menu;
+static WidthFn original_menu_width;
+static ZhMenuSites menu_sites;
+static float menu_hook(float x,float y,const char *source) {
+    if(zh_menu_has_label(source)) {
+        int *font=(int*)(base+menu_sites.params_rva);
+        if(font[3]>0 && font[3]<=1024 && font[8]>=-2048 && font[8]<=2048 && font[10]>=-2048 && font[10]<=2048) {
+            int width=original_menu_width(source);
+            if(zh_draw_menu(source,x,y,width,font[3])) return x+width+font[10]-font[8];
+        }
+    }
+    return original_menu(x,y,source);
+}
+static void install_optional_menu(void) {
+    if(!zh_menu_art_ready()) return;
+    wchar_t path[MAX_PATH];DWORD n=GetModuleFileNameW(NULL,path,MAX_PATH);
+    unsigned char *file=NULL;size_t size=0;char reason[256]="menu executable unavailable";
+    BOOL found=n && n<MAX_PATH && zh_read_file(path,64*1024*1024,&file,&size) &&
+        zh_menu_detect(file,size,base,&version->layout,&menu_sites,reason,sizeof(reason));
+    if(file) HeapFree(GetProcessHeap(),0,file);
+    if(!found) {log_line("MENU ART FALLBACK: %s; ordinary text localization remains active.",reason);return;}
+    Hook hook={.entry=base+menu_sites.draw_rva,.replacement=menu_hook,.size=16,
+        .signature={0x53,0x57,0x56,0x41,0x54,0x48,0x8d,0x64,0x24,0x98,0x66,0x0f,0x7f,0x74,0x24,0x20}};
+    if(!prepare_hook(&hook)) {log_line("MENU ART FALLBACK: optional trampoline could not be prepared.");return;}
+    original_menu=(LabelFn)hook.trampoline;original_menu_width=(WidthFn)(base+menu_sites.width_rva);
+    if(!install_hooks(&hook,1)) {log_line("MENU ART FALLBACK: optional hook not installed.");return;}
+    log_line("Verified optional menu artwork hook: draw=%x width=%x params=%x; original menu sizing unchanged.",
+             menu_sites.draw_rva,menu_sites.width_rva,menu_sites.params_rva);
+}
 static uint64_t seen[4096];
 static size_t seen_count;
 static SRWLOCK seen_lock=SRWLOCK_INIT;
@@ -255,7 +284,8 @@ __declspec(dllexport) BOOL WINAPI ExanimaZhInitialize(void) {
     original_block=(BlockFn)hooks[8].trampoline;original_float_block=(FloatBlockFn)hooks[9].trampoline;
     original_block_lines=(BlockLinesFn)hooks[10].trampoline;
     if(!install_hooks(hooks,count)) {log_line("Could not safely install hooks; English passthrough.");return FALSE;}
-    log_line("Verified %zu text/width hooks installed.",count);return TRUE;
+    log_line("Verified %zu text/width hooks installed.",count);
+    install_optional_menu();return TRUE;
 }
 BOOL WINAPI DllMain(HINSTANCE instance,DWORD reason,LPVOID reserved) {
     (void)reserved;

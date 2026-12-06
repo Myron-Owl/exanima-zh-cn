@@ -22,4 +22,7 @@ BOOL zh_draw_text(void *renderer,const char *source,int x,int y,int skip,const v
 BOOL zh_has_translation(const char *source);
 int zh_draw_block(const char *source,int length,float x,float y,int width,int height,int skip,BOOL centered);
 int zh_block_lines(const char *source,int length,int width,void *font);
+BOOL zh_menu_art_ready(void);
+BOOL zh_menu_has_label(const char *source);
+BOOL zh_draw_menu(const char *source,float x,float y,int original_width,int original_quad_height);
 #endif

@@ -83,7 +83,8 @@ def escape(text,source=False):
 def main():
     enabled,deferred,sources=select()
     out=ROOT/'build/preview-package'
-    for sub in ('ExanimaZh/fonts','ExanimaZh/translations','ExanimaZh/licenses'):(out/sub).mkdir(parents=True,exist_ok=True)
+    for sub in ('ExanimaZh/fonts','ExanimaZh/translations','ExanimaZh/licenses','ExanimaZh/menu'):(out/sub).mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(ROOT/'build/menu-art/menu.zhm',out/'ExanimaZh/menu/menu.zhm')
     for name in ('winmm.dll','ExanimaZh.dll'):shutil.copy2(ROOT/'build/native'/name,out/name)
     font=ROOT/'build/fonts/32px';meta=json.loads((font/'metrics.json').read_text())
     glyphs={g['codepoint'] for g in meta['glyphs']}
@@ -125,12 +126,14 @@ def main():
             'manual_all_chapters_game_visual_verified':False,
             'deferred':deferred}
     (ROOT/'build/preview-coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    (out/'ExanimaZh/version.json').write_text(json.dumps({'game_version':'0.9.5.2f','profile':'preview',**{k:v for k,v in report.items() if k!='deferred'}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (out/'ExanimaZh/version.json').write_text(json.dumps({'game_version':'0.9.5.2g','profile':'preview',
+        'maintenance_target':'steam-0.9.5.2g-build25803178','menu_art_labels':14,
+        'menu_visual_verified':False,**{k:v for k,v in report.items() if k!='deferred'}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     for name in ('OFL.txt','Latin-OFL.txt','provenance.json'):shutil.copy2(ROOT/'assets/fonts'/name,out/'ExanimaZh/licenses'/name)
     # Preserve the author's release text, including its encoding and line breaks.
     shutil.copyfile(ROOT/'release/README.txt',out/'ExanimaZh/README.txt')
     shutil.copyfile(ROOT/'build/compatibility.zhc',out/'ExanimaZh/compatibility.zhc')
-    names=['winmm.dll','ExanimaZh.dll','ExanimaZh/compatibility.zhc','ExanimaZh/fonts/ui.zhf','ExanimaZh/translations/ui.utf8','ExanimaZh/version.json','ExanimaZh/README.txt','ExanimaZh/licenses/OFL.txt','ExanimaZh/licenses/Latin-OFL.txt','ExanimaZh/licenses/provenance.json']
+    names=['winmm.dll','ExanimaZh.dll','ExanimaZh/compatibility.zhc','ExanimaZh/fonts/ui.zhf','ExanimaZh/menu/menu.zhm','ExanimaZh/translations/ui.utf8','ExanimaZh/version.json','ExanimaZh/README.txt','ExanimaZh/licenses/OFL.txt','ExanimaZh/licenses/Latin-OFL.txt','ExanimaZh/licenses/provenance.json']
     manifest={n:hashlib.sha256((out/n).read_bytes()).hexdigest() for n in names}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='deferred'},ensure_ascii=False,indent=2))

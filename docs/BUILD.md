@@ -1,6 +1,6 @@
 # 构建汉化补丁
 
-当前维护与发行目标为 Steam Exanima 0.9.5.2f build 25733142，只生成一个 Steam 汉化发行包。在 Windows x64 上使用 Python 3.12、Pillow 12.3.0 和 Zig 0.14.1。常规构建使用随源码提供的文本索引，不需要游戏 EXE/RPK，也不会启动游戏、安装补丁或上传文件。
+当前维护与发行目标为 Steam Exanima 0.9.5.2g build 25803178，只生成一个 Steam 汉化发行包；不再为旧版单独适配或出包。在 Windows x64 上使用 Python 3.12、Pillow 12.3.0 和 Zig 0.14.1。常规构建使用随源码提供的文本索引，不需要游戏 EXE/RPK，也不会启动游戏、安装补丁或上传文件。
 
 ## 首次准备
 
@@ -27,14 +27,14 @@ py -3.12 -m venv .venv
 1. 检查 Python、Pillow、Zig、字体哈希、JSON 格式和版本配置中的 EXE/RPK 精确哈希。
 2. 将 `data/catalog/` 的四份索引补充到 `build/catalog/`。仅复制缺失文件，保留已经重新提取或人工维护的现有索引。
 3. 生成物品名、界面、教程、地图和动态对话词典。
-4. 编译 `data/compatibility.json` 为外部兼容特征文件，从 `data/versions.json` 生成 `native/version_profiles.h`，再编译两个 DLL、生成字体图集并整理补丁目录。
-5. 确认生成头文件与版本配置一致；验证 WinMM 代理导出、静态导入加载、系统函数转发，以及控制标记、段落、译文冲突、字体覆盖、完整译文输出和绘制状态；验证自动定位、整图地址移动、同名语境、生产初始化及拒绝时不写入口。
+4. 编译 `data/compatibility.json` 为外部兼容特征文件，从 `data/versions.json` 生成 `native/version_profiles.h`，再编译两个 DLL、生成字体图集，将 `assets/menu/` 的中文菜单图片编码为 `menu.zhm` 并整理补丁目录。
+5. 确认生成头文件与版本配置一致；验证 WinMM 代理导出、静态导入加载、系统函数转发，以及控制标记、段落、译文冲突、字体覆盖、完整译文输出和绘制状态；验证自动定位、整图地址移动、同名语境、生产初始化及拒绝时不写入口。另行验证可选菜单入口检测、图集格式、绘制几何与失败时英文回退。
 6. 打包并核对 ZIP 成员、清单哈希和解压结果，生成 SHA256 校验文件。
 
 成功后得到：
 
-- `dist/Exanima-zh-CN-0.9.5.2f-Steam.zip`
-- `dist/Exanima-zh-CN-0.9.5.2f-Steam.zip.sha256`
+- `dist/Exanima-zh-CN-0.9.5.2g-Steam.zip`
+- `dist/Exanima-zh-CN-0.9.5.2g-Steam.zip.sha256`
 
 `release/README.txt` 逐字节进入 ZIP，构建程序不会重写作者署名、文字或换行。ZIP 只包含运行补丁、生成字体、词典、说明和许可证；不会包含游戏 EXE/RPK、源码字体或编译器。
 
@@ -65,7 +65,7 @@ $env:EXANIMA_ZIG = 'D:\Tools\Zig\zig.exe'
 
 修改译文后重新运行完整构建即可。人工编辑源映射后，相关编译步骤会更新派生 JSON；请按维护文档选择正确的源文件，不只修改下一次会被重新生成的文件。
 
-四份索引分别为 `sources.json`、`resource-sources.json`、`dialogue-sources.json` 和 `map-sources.json`。这些索引使用旧版 EXE 的规范地址；Steam build 25733142 的上下文地址由运行时版本配置映射，词典保持共用。重新提取原游戏资源是单独的可选流程，当前四个提取工具仍只接受旧版精确文件对，详见 [重新提取说明](EXTRACTING.md)。不要把游戏文件放入源码包或补丁 ZIP。
+四份索引分别为 `sources.json`、`resource-sources.json`、`dialogue-sources.json` 和 `map-sources.json`。这些索引使用旧版 EXE 的规范地址；g 版的上下文地址由现有版本配置或完整结构检测映射，词典保持共用。重新提取原游戏资源是单独的可选流程，当前四个提取工具仍只接受旧版精确文件对，详见 [重新提取说明](EXTRACTING.md)。不要把游戏文件放入源码包或补丁 ZIP。
 
 ## 验证版本与 Steam 代理
 
@@ -88,3 +88,5 @@ python -B -X utf8 tools/verify_game_version.py --game-dir "<游戏目录>" --dic
 该入口支持从相同源码重新生成可用补丁；没有承诺 ZIP 或 DLL 的 SHA256 在不同目录、编译环境或构建时间下完全相同。发布时请使用本次输出的 `.sha256`，不要沿用旧包的校验值。
 
 自动兼容的范围、验证方法与外部配置补救流程见 [自动兼容说明](AUTO_COMPATIBILITY.md)。
+
+中文金属菜单的图片、格式与实机验证范围见 [菜单图片维护说明](MENU_ART.md)。完整构建包含 `verify_menu_detection.py` 和 `verify_menu_art.py`；实际 g EXE 的只读检测需另行传入本机路径，不是常规构建依赖。

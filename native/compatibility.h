@@ -13,4 +13,8 @@ BOOL zh_auto_detect(const unsigned char *file,size_t file_size,const unsigned ch
                     ZhCompatResult *result,char *error,size_t error_size);
 BOOL zh_auto_verify_loaded(const unsigned char *file,size_t file_size,const unsigned char *base,
                            const ZhCompatResult *result,char *error,size_t error_size);
+/* Optional artwork hook. Failure leaves the core text compatibility decision unchanged. */
+typedef struct { uint32_t draw_rva,width_rva,params_rva; } ZhMenuSites;
+BOOL zh_menu_detect(const unsigned char *file,size_t file_size,const unsigned char *loaded,
+                    const ZhEngineLayout *layout,ZhMenuSites *sites,char *error,size_t error_size);
 #endif
