@@ -256,7 +256,17 @@ def main():
     runtime_host=OUT/'runtime_compat_verify.exe'
     subprocess.run([str(zig),'cc','-target','x86_64-windows-gnu','-municode','-DZH_VERIFY','-O2','-Wall','-Wextra','-Werror',test_contract,
                     str(ROOT/'native/runtime_compat_verify.c'),str(ROOT/'native/unicode.c'),str(ROOT/'native/compatibility.c'),
-                    '-lbcrypt','-lopengl32','-o',str(runtime_host)],env=env,check=True)
+                    str(ROOT/'native/camera_feature.c'),str(ROOT/'native/camera_native.c'),str(ROOT/'native/camera_preferences.c'),
+                    '-lbcrypt','-lopengl32','-luser32','-o',str(runtime_host)],env=env,check=True)
+    code_transaction=subprocess.run([str(runtime_host),'--camera-code-transaction'],capture_output=True,text=True,encoding='utf-8',timeout=30)
+    assert code_transaction.returncode==0,(code_transaction.returncode,code_transaction.stdout,code_transaction.stderr)
+    (OUT/'camera-code-transaction.json').write_text(code_transaction.stdout,encoding='utf-8')
+    disabled_entry=subprocess.run([str(runtime_host),'--camera-disabled-entry'],capture_output=True,text=True,encoding='utf-8',timeout=30)
+    disabled_result=json.loads(disabled_entry.stdout)
+    assert disabled_entry.returncode==0 and disabled_result['passed'],(disabled_entry.returncode,disabled_result,disabled_entry.stderr)
+    assert disabled_result['settings_prepare_calls']==disabled_result['camera_prepare_calls']==0
+    assert disabled_result['prepared_hooks']==disabled_result['install_transactions']==0
+    (OUT/'camera-disabled-entry.json').write_text(json.dumps(disabled_result,indent=2)+'\n',encoding='utf-8')
     initialization=[]
     for name,mode,payload,input_bytes in [('automatic_startup','accept',metadata,data),('bad_metadata_no_hooks','reject',bytes(corrupted),data),
                               ('changed_loaded_no_hooks','changed-loaded',metadata,data),
@@ -265,6 +275,11 @@ def main():
         shutil.copy2(runtime_host,folder/runtime_host.name)
         fixture=folder/'fixture.bin';fixture.write_bytes(input_bytes)
         assets=folder/'ExanimaZh';assets.mkdir(exist_ok=True)
+        # A previously enabled camera preference is retained byte-for-byte and
+        # cannot re-enable either the settings extension or camera behaviour.
+        preference=assets/'preferences.ini'
+        preference_bytes=b'; owned retained preference\r\n[Camera]\r\nAutoRotateCamera=1\r\n[Other]\r\nKeep=exact\r\n'
+        preference.write_bytes(preference_bytes)
         (assets/'compatibility.zhc').write_bytes(payload)
         for relative in ('fonts/ui.zhf','translations/ui.utf8'):
             target=assets/relative;target.parent.mkdir(parents=True,exist_ok=True)
@@ -272,6 +287,9 @@ def main():
         run_result=subprocess.run([str(folder/runtime_host.name),str(fixture),mode],capture_output=True,text=True,encoding='utf-8',timeout=30)
         result=json.loads(run_result.stdout)
         assert run_result.returncode==0 and result['passed'],(name,run_result.returncode,result,run_result.stderr)
+        assert result['settings_ui_disabled'] and result['automatic_camera_disabled'] and result['camera_prepare_and_sync_calls']==0
+        assert preference.read_bytes()==preference_bytes,(name,'disabled startup modified stored preferences')
+        result['enabled_camera_preference_preserved_and_ignored']=True
         result['log']=(assets/'logs/latest.log').read_text(encoding='utf-8')
         initialization.append({'name':name,**result})
     for game in args.game_exe:
@@ -282,7 +300,8 @@ def main():
               'layout':[int(reviewed['layout'][n],0) for n in LAYOUT_NAMES],
               'scopes':[[int(s['legacy_rva'],0),int(s['current_rva'],0)] for s in reviewed['scopes']]}
         run('actual_'+reviewed['id'],raw,(ROOT/'build/compatibility.zhc').read_bytes(),True,want,mapped=True,render=True)
-    report={'passed':True,'cases':cases,'case_count':len(cases),'initialization_cases':initialization,'game_files_executed_or_modified':False,
+    report={'passed':True,'cases':cases,'case_count':len(cases),'initialization_cases':initialization,'camera_disabled_entry':disabled_result,
+            'settings_extension_and_automatic_camera_disabled':True,'game_files_executed_or_modified':False,
             'visual_confirmation_pending':True,'scope':'Real native detector plus loaded-byte mutation checks, actual Unicode layout/draw paths, pointer scopes and unknown-text English fallback.'}
     (OUT/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))

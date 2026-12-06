@@ -7,7 +7,8 @@
 - 构建及验证：[BUILD.md](BUILD.md)。已有译文的构建无需原版游戏文件。
 - 修改中文：[TRANSLATING.md](TRANSLATING.md)。先确认编辑源文件，避免改动被生成过程覆盖。
 - 单独替换字体：[FONT_TOOL.md](FONT_TOOL.md)。选择 TTF/OTF，生成 `ui.zhf`，无需重编译汉化模块。
-- 中文金属菜单：[MENU_ART.md](MENU_ART.md)。14 项授权菜单使用独立图片，不受 `ui.zhf` 字体替换影响。
+- 中文金属菜单：[MENU_ART.md](MENU_ART.md)。14 项菜单和“村民”“无名者”两个背景标题使用独立图片，不受 `ui.zhf` 字体替换影响。
+- 自动镜头实验：[AUTO_CAMERA.md](AUTO_CAMERA.md)。当前发行包已停用，保留实验源码和验证记录。
 - 重新提取原文：[EXTRACTING.md](EXTRACTING.md)。仅在需要更新文本索引时使用，自行提供相应原版游戏。
 - Steam 适配与验证边界：[STEAM_COMPATIBILITY.md](STEAM_COMPATIBILITY.md)。
 - 2026-09-27 的历史整理记录：[SOURCE_AUDIT.md](SOURCE_AUDIT.md)。
@@ -34,6 +35,6 @@
 
 ## 验证范围
 
-独立目录的自动构建和回归测试用于验证可维护性与输出一致性，不等于重新实机验收全部剧情。经本轮授权的 14 项菜单装饰文字改为中文图片；EXANIMA 标志、人物姓名及 UNKNOWN 等其他装饰标题保持原样。教程插图暂时隐藏；未知文本安全回退英文。功能范围继续以已审核发行版和实际游戏验证为准。
+独立目录的自动构建和回归测试用于验证可维护性与输出一致性，不等于重新实机验收全部剧情。经授权的 14 项菜单及 VILLAGER、UNKNOWN 背景标题改为中文图片；EXANIMA 标志、人物姓名及其余未授权装饰标题保持原样。教程插图暂时隐藏；未知文本安全回退英文。功能范围继续以已审核发行版和实际游戏验证为准。
 
 自动兼容的范围、验证方法与外部配置补救流程见 [自动兼容说明](AUTO_COMPATIBILITY.md)。

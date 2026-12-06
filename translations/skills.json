@@ -643,7 +643,7 @@
     {
       "id": "skills.58",
       "en": "Become more efficient when repeating the same binding",
-      "zh": "重复施展同一缚术时更加高效",
+      "zh": "反复构筑同一种联结时更加高效",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:003130f8",
@@ -676,7 +676,7 @@
     {
       "id": "skills.61",
       "en": "Sustained bindings require much less of your focus.",
-      "zh": "维持缚术所需的专注大幅减少。",
+      "zh": "持续施放的联结消耗的专注力大幅减少。",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:00313250",
@@ -687,7 +687,7 @@
     {
       "id": "skills.62",
       "en": "Maintain a binding while performing other tasks.",
-      "zh": "执行其他行动时，仍可维持一道缚术。",
+      "zh": "执行其他行动时，仍可维持一道联结。",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:003132c8",
@@ -698,7 +698,7 @@
     {
       "id": "skills.63",
       "en": "Maintain two bindings while performing other tasks.",
-      "zh": "执行其他行动时，仍可维持两道缚术。",
+      "zh": "执行其他行动时，仍可维持两道联结。",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:00313340",
@@ -709,7 +709,7 @@
     {
       "id": "skills.64",
       "en": "Maintain three bindings while performing other tasks.",
-      "zh": "执行其他行动时，仍可维持三道缚术。",
+      "zh": "执行其他行动时，仍可维持三道联结。",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:003133b8",
@@ -720,7 +720,7 @@
     {
       "id": "skills.65",
       "en": "Continuous bindings require less of your focus.",
-      "zh": "持续生效的缚术所需的专注减少。",
+      "zh": "常驻联结占用的专注力减少。",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:00313430",
@@ -742,7 +742,7 @@
     {
       "id": "skills.67",
       "en": "You are less easily distracted or interrupted while shaping a binding.",
-      "zh": "构筑缚术时，更不容易分心或受到打断。",
+      "zh": "构筑联结时，更不容易分心或受到打断。",
       "source": "Exanima.exe",
       "source_ids": [
         "exe:00313508",

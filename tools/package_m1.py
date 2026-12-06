@@ -12,6 +12,7 @@ names=sorted([*manifest,'manifest.json'])
 assert all(n in ('winmm.dll','ExanimaZh.dll','manifest.json') or n.startswith('ExanimaZh/') for n in names)
 assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and '\\' not in n for n in names)
 assert not any(n.lower().endswith(('.exe','.rpk','.pdb','.ttf')) for n in names)
+assert not any(PurePosixPath(n).name.lower()=='preferences.ini' for n in names), 'Do not overwrite player preferences in an overlay package'
 for name,digest in manifest.items(): assert hashlib.sha256((source/name).read_bytes()).hexdigest()==digest
 if args.profile=='preview':assert (source/'ExanimaZh/README.txt').read_bytes()==(ROOT/'release/README.txt').read_bytes()
 if destination.exists():

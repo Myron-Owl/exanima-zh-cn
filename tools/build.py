@@ -17,7 +17,8 @@ COMPILE_STEPS = (
 BUILD_STEPS = ('build_native.py', 'build_font_atlas.py', 'compile_menu_art.py', 'stage_preview.py')
 VERIFY_STEPS = ('generate_version_profiles.py', 'verify_proxy.py', 'audit_batch.py',
                 'verify_font_coverage.py', 'verify_translations.py', 'verify_render_state.py', 'verify_compatibility.py',
-                'verify_menu_detection.py','verify_menu_art.py','verify_menu_alpha.py')
+                'verify_menu_detection.py','verify_menu_art.py','verify_menu_alpha.py',
+                'verify_camera_preferences.py','verify_camera_feature.py','verify_camera_native.py')
 
 
 def read_json(path):
@@ -54,7 +55,12 @@ def check_inputs(zig):
                 'data/versions.json', 'data/compatibility.json', 'release/README.txt',
                 'assets/menu/menu-art.json','assets/menu/menu-zh-metal-alpha-clean.png','assets/menu/menu-zh-extra-alpha-clean.png',
                 'assets/menu/ALPHA-CLEANUP.json','tools/clean_menu_alpha.py',
-                'native/menu_detection_verify.c','native/menu_art_verify.c']
+                'assets/menu/menu-zh-background-titles.png','assets/menu/menu-zh-background-titles-alpha-clean.png',
+                'assets/menu/GENERATION-BACKGROUNDS.txt',
+                'native/menu_detection_verify.c','native/menu_art_verify.c',
+                'native/camera_feature.c','native/camera_feature.h','native/camera_feature_verify.c',
+                'native/camera_native.c','native/camera_native.h','native/camera_native_verify.c',
+                'native/camera_preferences.c','native/camera_preferences.h','native/camera_preferences_verify.c']
     required += ['tools/' + name for name in (*COMPILE_STEPS, *BUILD_STEPS, *VERIFY_STEPS,
                                              'verify_game_version.py', 'package_m1.py', 'font_cmap.py')]
     for relative in required:

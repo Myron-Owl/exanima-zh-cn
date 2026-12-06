@@ -19,6 +19,13 @@
       "input_sha256": "acce24c14dd8bafd9c3c1aaac0ff4b76b46137090b75fcc2b1a6bc82d1982f01",
       "output_sha256": "73e5a7b6e015098265295791cf1c52230955ea5ea72fcaeda4de1a4dd3dd5c94",
       "removed_original_low_alpha_pixels": 56540
+    },
+    {
+      "input": "menu-zh-background-titles.png",
+      "output": "menu-zh-background-titles-alpha-clean.png",
+      "input_sha256": "44c31b22560e88831e5d6011d0c8c6228ab1cc0de2c2e22da03d34120108838e",
+      "output_sha256": "e022f0d395c0a590b36d0a83f750719377d59ba552fc1c907503563c658668e6",
+      "removed_original_low_alpha_pixels": 52574
     }
   ],
   "notes": "Only alpha changed; no resizing, RGB modification, erosion, dilation, blur or image regeneration."

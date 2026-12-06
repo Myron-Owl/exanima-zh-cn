@@ -176,7 +176,7 @@ static BOOL verify_upload_case(unsigned mode) {
     mock_row=123;mock_skip_rows=4;mock_skip_pixels=7;
     mock_alloc_budget=-1;mock_alloc_fail_call=mode==1?2:mode==5?1:mode==6?3:-1;
     mock_fail_level=mode==2?2:mode==4?0:-1;
-    uint32_t saved_ink[14];
+    uint32_t saved_ink[MENU_LABEL_COUNT];
     for(uint32_t i=0;i<menu_count;i++) {saved_ink[i]=menu_sprites[i].ink_x;if(mode==3) menu_sprites[i].ink_x=0;}
     BOOL result=upload_menu_texture(),valid=upload_state_restored() && !mock_upload_state_error && !mock_premultiplied_error;
     if(mode==4 || mode==5) {
@@ -214,11 +214,21 @@ int main(int argc,char **argv) {
     if(!zh_load(GetModuleHandleW(NULL),memory,quiet)) return 2;
     unsigned char source[128];source_text(source,"SETTINGS");
     if(!zh_has_translation((char*)source+16)) return 3;
+    // Decorative UNKNOWN is scoped to menu artwork, never a global body-text term.
+    source_text(source,"UNKNOWN");float text_right=-1;
+    if(zh_has_translation((char*)source+16) || zh_draw((char*)source+16,0,0,FALSE,&text_right)) return 26;
     if(fallback) {
-        if(zh_menu_art_ready() || zh_draw_menu((char*)source+16,0,0,320,72)) return 4;
+        const char *labels[]={"SETTINGS","VILLAGER","UNKNOWN"};
+        for(size_t i=0;i<sizeof(labels)/sizeof(labels[0]);i++) {
+            source_text(source,labels[i]);
+            if(zh_menu_art_ready() || zh_menu_has_label((char*)source+16) ||
+               zh_draw_menu((char*)source+16,0,0,320,72)) return 4;
+        }
         puts("OPTIONAL_MENU_FALLBACK_WITH_CORE_TEXT_PASSED");return 0;
     }
-    if(!zh_menu_art_ready() || menu_count!=14 || menu_page_count!=2) return 5;
+    if(!zh_menu_art_ready() || menu_count!=MENU_LABEL_COUNT || menu_page_count!=3) return 5;
+    if(strcmp(menu_sprites[14].source,"VILLAGER") || strcmp(menu_sprites[15].source,"UNKNOWN") ||
+       menu_sprites[14].page!=2 || menu_sprites[15].page!=2) return 27;
     if(!verify_premultiplied_samples()) return 25;
     if(!verify_mip_samples()) return 17;
     for(unsigned mode=0;mode<7;mode++) if(!verify_upload_case(mode)) return 18+(int)mode;
@@ -243,7 +253,7 @@ int main(int argc,char **argv) {
         for(unsigned j=0;j<4;j++) if(coords[j][0]<0 || coords[j][0]>1 || coords[j][1]<0 || coords[j][1]>1) return 12;
         draws++;
     }
-    const char *unknown[]={"UNKNOWN","EXIT NOW","continue","NEW CAREER!",""};
+    const char *unknown[]={"EXIT NOW","continue","NEW CAREER!","Villager","villager","VILLAGER!","VILLAGER[","Unknown","unknown","UNKNOWN!","UNKNOWN[",""};
     for(size_t i=0;i<sizeof(unknown)/sizeof(unknown[0]);i++) {
         source_text(source,unknown[i]);if(zh_menu_has_label((char*)source+16) || zh_draw_menu((char*)source+16,0,0,320,72)) return 13;
     }
@@ -251,9 +261,15 @@ int main(int argc,char **argv) {
     if(zh_draw_menu(text,NAN,0,320,72) || zh_draw_menu(text,0,INFINITY,320,72) ||
        zh_draw_menu(text,0,0,0,72) || zh_draw_menu(text,0,0,320,0) || zh_draw_menu(text,0,0,320,1025)) return 14;
     menu_texture_failure=TRUE;if(zh_draw_menu(text,0,0,320,72)) return 15;
+    const char *titles[]={"VILLAGER","UNKNOWN"};
+    for(size_t i=0;i<sizeof(titles)/sizeof(titles[0]);i++) {
+        source_text(source,titles[i]);
+        if(zh_draw_menu((char*)source+16,0,0,320,72)) return 28;
+    }
     source_text(source,"SETTINGS");if(!zh_has_translation((char*)source+16) || texture_failure) return 16;
     printf("MENU_ART_DRAW_CASES_PASSED=%u; TINT_TEXTURE_ASPECT_CENTER_AND_FALLBACK_PASSED; "
            "ALPHA_AWARE_MIP_SAMPLE_CASES_PASSED=7; MENU_UPLOAD_STATE_AND_FALLBACK_CASES_PASSED=7; "
-           "PREMULTIPLIED_PIXEL_CASES_PASSED=6; ONE_BLEND_CHANNEL_CHECKS_PASSED=13824\n",draws);
+           "PREMULTIPLIED_PIXEL_CASES_PASSED=6; ONE_BLEND_CHANNEL_CHECKS_PASSED=13824; "
+           "BACKGROUND_TITLE_EXACT_KEYS_AND_FALLBACK_PASSED; UNKNOWN_BODY_TEXT_UNTRANSLATED_PASSED\n",draws);
     return 0;
 }

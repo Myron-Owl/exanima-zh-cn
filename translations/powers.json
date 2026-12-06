@@ -697,7 +697,7 @@
     {
       "id": "powers.60",
       "en": "Confuse multiple targets with a single binding.\r\n\r\n<UNAVAILABLE>",
-      "zh": "以一道缚术使多个目标陷入迷乱。\r\n\r\n<暂不可用>",
+      "zh": "以一道联结使多个目标陷入迷乱。\r\n\r\n<暂不可用>",
       "source_ids": [
         "pwr_displace.pwr:1991",
         "pwr_energy.pwr:1980",
@@ -710,7 +710,7 @@
     {
       "id": "powers.61",
       "en": "Cause fear in multiple targets with one binding.\r\n\r\n<UNAVAILABLE>",
-      "zh": "以一道缚术使多个目标陷入恐惧。\r\n\r\n<暂不可用>",
+      "zh": "以一道联结使多个目标陷入恐惧。\r\n\r\n<暂不可用>",
       "source_ids": [
         "pwr_displace.pwr:2059",
         "pwr_energy.pwr:2048",
@@ -723,7 +723,7 @@
     {
       "id": "powers.62",
       "en": "Enrage multiple targets with a single binding.\r\n\r\n<UNAVAILABLE>",
-      "zh": "以一道缚术激怒多个目标。\r\n\r\n<暂不可用>",
+      "zh": "以一道联结激怒多个目标。\r\n\r\n<暂不可用>",
       "source_ids": [
         "pwr_displace.pwr:2128",
         "pwr_energy.pwr:2117",
@@ -736,7 +736,7 @@
     {
       "id": "powers.63",
       "en": "Instill calm on multiple targets with a single binding.\r\n\r\n<UNAVAILABLE>",
-      "zh": "以一道缚术安抚多个目标。\r\n\r\n<暂不可用>",
+      "zh": "以一道联结安抚多个目标。\r\n\r\n<暂不可用>",
       "source_ids": [
         "pwr_displace.pwr:2195",
         "pwr_energy.pwr:2184",
@@ -749,7 +749,7 @@
     {
       "id": "powers.64",
       "en": "Call the dead to repossess their remains, but without your binding.\r\n\r\nRequires Revelation.",
-      "zh": "唤来亡者，使其重返自己的遗骸，无需你的缚术维系。\r\n\r\n需要：启悟。",
+      "zh": "唤来亡者，使其重返自己的遗骸，无需你的联结维系。\r\n\r\n需要：启悟。",
       "source_ids": [
         "pwr_displace.pwr:2271",
         "pwr_energy.pwr:2260",

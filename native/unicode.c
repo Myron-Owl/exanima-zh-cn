@@ -22,6 +22,7 @@ static BOOL texture_failure, draw_logged;
 typedef struct {uint32_t width,height,offset,bytes;} MenuPage;
 typedef struct {char source[16];uint32_t page,x,y,width,height,ink_x,ink_y,ink_width,ink_height;} MenuSprite;
 _Static_assert(sizeof(MenuSprite)==52,"Menu sprite ABI");
+enum { MENU_LABEL_COUNT=16 };
 static unsigned char *menu_data;
 static MenuPage *menu_pages;
 static MenuSprite *menu_sprites;
@@ -103,7 +104,7 @@ static unsigned char *read_asset(HMODULE module,const wchar_t *relative,DWORD li
     CloseHandle(file);return data;
 }
 static void load_menu_art(HMODULE module) {
-    static const char *names[]={"BEGIN","CONTINUE","ARENA","MANUAL","SETTINGS","EXIT","NEW CAREER","PRACTICE","BACK","VERSUS","NEW GAME","FORFEIT","NOVICE","EXPERT"};
+    static const char *names[]={"BEGIN","CONTINUE","ARENA","MANUAL","SETTINGS","EXIT","NEW CAREER","PRACTICE","BACK","VERSUS","NEW GAME","FORFEIT","NOVICE","EXPERT","VILLAGER","UNKNOWN"};
     if(menu_data) return;
     DWORD size=0;unsigned char *data=read_asset(module,L"ExanimaZh\\menu\\menu.zhm",32*1024*1024,&size);
     if(!data) {write_log("Menu artwork unavailable; decorative menu uses original text.");return;}
@@ -111,13 +112,13 @@ static void load_menu_art(HMODULE module) {
     if(valid) {
         memcpy(header,data,24);
         valid=!memcmp(data,"ZHM1",4) && header[1]==2 && header[2]>=1 && header[2]<=4 &&
-            header[3]==14 && header[4]==sizeof(MenuSprite) && header[5]==sizeof(MenuPage) &&
-            24+(uint64_t)header[2]*sizeof(MenuPage)+14*sizeof(MenuSprite)<=size;
+            header[3]==MENU_LABEL_COUNT && header[4]==sizeof(MenuSprite) && header[5]==sizeof(MenuPage) &&
+            24+(uint64_t)header[2]*sizeof(MenuPage)+MENU_LABEL_COUNT*sizeof(MenuSprite)<=size;
     }
     MenuPage *pages=NULL;MenuSprite *sprites=NULL;
     if(valid) {
         pages=(MenuPage*)(data+24);sprites=(MenuSprite*)(data+24+header[2]*sizeof(MenuPage));
-        uint64_t expected=24+header[2]*sizeof(MenuPage)+14*sizeof(MenuSprite);
+        uint64_t expected=24+header[2]*sizeof(MenuPage)+MENU_LABEL_COUNT*sizeof(MenuSprite);
         for(uint32_t i=0;i<header[2];i++) {
             MenuPage *p=pages+i;uint64_t bytes=(uint64_t)p->width*p->height*4;
             if(p->width<64 || p->width>4096 || p->height<64 || p->height>4096 ||
@@ -126,7 +127,7 @@ static void load_menu_art(HMODULE module) {
         }
         if(expected!=size) valid=FALSE;
     }
-    if(valid) for(size_t i=0;i<14;i++) {
+    if(valid) for(size_t i=0;i<MENU_LABEL_COUNT;i++) {
         MenuSprite *s=sprites+i;size_t n=strlen(names[i]);
         if(s->page>=header[2]) {valid=FALSE;break;}
         MenuPage *p=pages+s->page;
@@ -140,10 +141,10 @@ static void load_menu_art(HMODULE module) {
         if(visible<16) {valid=FALSE;break;}
     }
     if(!valid) {free(data);write_log("Invalid menu artwork; decorative menu uses original text.");return;}
-    menu_data=data;menu_pages=pages;menu_sprites=sprites;menu_page_count=header[2];menu_count=14;
+    menu_data=data;menu_pages=pages;menu_sprites=sprites;menu_page_count=header[2];menu_count=MENU_LABEL_COUNT;
     write_log("Menu artwork ready: %u exact labels, %u RGBA pages.",menu_count,menu_page_count);
 }
-BOOL zh_menu_art_ready(void) {return menu_data && menu_count==14;}
+BOOL zh_menu_art_ready(void) {return menu_data && menu_count==MENU_LABEL_COUNT;}
 static const MenuSprite *find_menu_sprite(const char *source) {
     if(!source || !zh_menu_art_ready()) return NULL;
     int64_t length;memcpy(&length,source-8,8);

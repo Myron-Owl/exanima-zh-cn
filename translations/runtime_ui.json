@@ -143,6 +143,13 @@
       "zh": "一本工作单记录。看来许多人参与了这些工作的完成。大多数名字都很陌生，许多物品的描述中也用了你从未见过的词语。",
       "source": "runtime_capture",
       "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "feature.auto_rotate_camera",
+      "en": "Auto Rotate Camera",
+      "zh": "自动旋转镜头",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
     }
   ]
 }

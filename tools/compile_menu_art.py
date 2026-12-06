@@ -6,7 +6,8 @@ import struct
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
-KEYS=('BEGIN','CONTINUE','ARENA','MANUAL','SETTINGS','EXIT','NEW CAREER','PRACTICE','BACK','VERSUS','NEW GAME','FORFEIT','NOVICE','EXPERT')
+KEYS=('BEGIN','CONTINUE','ARENA','MANUAL','SETTINGS','EXIT','NEW CAREER','PRACTICE','BACK','VERSUS','NEW GAME','FORFEIT','NOVICE','EXPERT','VILLAGER','UNKNOWN')
+TITLE_LABELS=(('VILLAGER','村民'),('UNKNOWN','无名者'))
 HEADER=struct.Struct('<4s5I')
 PAGE=struct.Struct('<4I')
 RECORD=struct.Struct('<16s9I')
@@ -27,6 +28,8 @@ def compile_art():
         if image.getchannel('A').getextrema()[0]!=0:raise ValueError('Menu artwork must have actual transparency')
         images.append(image)
     if tuple(row['en'] for row in meta['labels'])!=KEYS:raise ValueError('Menu label set/order changed')
+    if any(row['page']!=2 or row['zh']!=zh for row,(_,zh) in zip(meta['labels'][-2:],TITLE_LABELS)):
+        raise ValueError('Background titles must retain their reviewed Chinese text on page 2')
     offset=HEADER.size+len(images)*PAGE.size+len(KEYS)*RECORD.size
     data=bytearray(HEADER.pack(b'ZHM1',2,len(images),len(KEYS),RECORD.size,PAGE.size))
     for image in images:

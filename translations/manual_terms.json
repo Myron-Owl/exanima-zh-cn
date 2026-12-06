@@ -6,7 +6,7 @@
     },
     {
       "en": "Movement is performed with the right mouse button. Move the cursor further away to run. Hold [inpt4] to sprint when the cursor is further and run by default.",
-      "zh": "按住鼠标右键移动。光标离角色越远，角色就会奔跑；在远距离移动时按住 [inpt4] 即可冲刺。"
+      "zh": "按住鼠标右键移动。将光标移得离角色更远即可奔跑。按住 [inpt4] 后默认奔跑，光标较远时则冲刺。"
     },
     {
       "en": "Sprinting can be extremely important in some situations. You may need to outrun something or cover a distance within a limited time.",
@@ -28,7 +28,7 @@
     },
     {
       "en": "You can equip a primary and secondary set of items to your hands, then switch between them by pressing [inpt14].",
-      "zh": "双手可以各设一套主装备和副装备，按 [inpt14] 可在两套装备之间切换。"
+      "zh": "双手可以配置主、副两套装备，按 [inpt14] 可在两套装备之间切换。"
     },
     {
       "en": "Encumbrance increases with items worn, items that are not currently equipped do not contribute to encumbrance.",
@@ -62,7 +62,7 @@
     },
     {
       "en": "Some large doors that transition to new a location are also operated this way.",
-      "zh": "通往其他区域的大门也以这种方式操作。"
+      "zh": "部分通往其他区域的大门也以这种方式操作。"
     },
     {
       "en": "Some actions require a target and the cursor will change to a reticle. For example, you must double click a key and then select what you wish to unlock with it.",
@@ -264,7 +264,7 @@
     },
     {
       "en": "Swords are nimble and cut with their entire length; axes deliver heavy chops, but only if hitting with the head, which may also reach past an attempted block; maces and hammers can do some serious damage even through heavy armour. There are many weapons with various advantages and drawbacks.",
-      "zh": "剑灵活敏捷，整段剑刃都能切割；斧头能造成沉重劈砍，但必须以斧刃命中，斧头也可能绕过对方的格挡；单手锤和战锤即使面对重甲也能造成严重伤害。众多武器各有优劣。"
+      "zh": "剑灵活敏捷，整段剑刃都能切割；斧头能造成沉重劈砍，但必须以斧刃命中，斧头也可能绕过对方的格挡；单手锤、双手锤等锤棒类武器和战锤即使面对重甲也能造成严重伤害。众多武器各有优劣。"
     },
     {
       "en": "The common properties of weapons are:",
@@ -350,7 +350,7 @@
     },
     {
       "en": "Several skill techniques affect your focus. [tcol=FFE399]Clarity[/tcol] increases your focus recovery, [tcol=FFE399]Iteration[/tcol] reduces focus consumed for subsequent uses of the same power, [tcol=FFE399]Sustain[/tcol] reduces focus consumed by sustained powers, and [tcol=FFE399]Abstraction[/tcol] reduces focus reserved by continuous powers. ",
-      "zh": "多种技能技巧会影响专注力。[tcol=FFE399]清明[/tcol]提高专注力恢复速度，[tcol=FFE399]迭代[/tcol]降低连续使用同一异能的后续消耗，[tcol=FFE399]维持[/tcol]降低持续施放异能的消耗，[tcol=FFE399]抽象[/tcol]则减少常驻异能占用的专注力。 "
+      "zh": "多种技能技巧会影响专注力。[tcol=FFE399]澄明[/tcol]提高专注力恢复速度，[tcol=FFE399]复施[/tcol]降低连续使用同一异能的后续消耗，[tcol=FFE399]维系[/tcol]降低持续施放异能的消耗，[tcol=FFE399]抽离[/tcol]则减少常驻异能占用的专注力。 "
     }
   ],
   "combat": [
@@ -408,7 +408,7 @@
     },
     {
       "en": "How hard you hit, with what part of your weapon, at what angle, where you hit your opponent and how much armour they are wearing there are all critical. Attacking requires precision and tactics. Speed is not important, take your time and make it count. A single well placed hit can end a fight.",
-      "zh": "打击力度、武器命中的部位、碰撞角度、击中对手的位置，以及该部位的护甲厚度都至关重要。攻击需要精度和战术。速度并不重要，应稳住节奏，让每次攻击真正奏效；一次位置准确的打击就可能结束战斗。"
+      "zh": "打击力度、武器命中的部位、碰撞角度、击中对手的位置，以及该部位穿戴的护甲有多少都至关重要。攻击需要精度和战术。速度并不重要，应稳住节奏，让每次攻击真正奏效；一次位置准确的打击就可能结束战斗。"
     },
     {
       "en": "DEFENDING",

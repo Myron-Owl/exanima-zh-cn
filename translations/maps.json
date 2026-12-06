@@ -418,7 +418,7 @@
       "length": 111,
       "en": "Taren,\r\n\r\n Leave my key in Han's care. If you're called before I return, I pity any man who try take it.\r\n\r\nSal",
       "extraction": "embedded_rdb_index",
-      "zh": "塔伦：\r\n\r\n 如果我回来之前有人召你走，就把钥匙交给汉看着。谁敢去拿，我都替他可怜。\r\n\r\n萨尔",
+      "zh": "塔伦：\r\n\r\n 把我的钥匙交给汉看着。要是我回来之前有人召你走，谁敢去拿钥匙，我都替他可怜。\r\n\r\n萨尔",
       "status": "translated_not_visual_verified"
     },
     {
@@ -668,7 +668,7 @@
       "length": 424,
       "en": "What terrible place is this? A thunderous voice shouts unintelligibly in my mind, as though trying to command me with wordless urgency. It's as though it wants to both urge me and sooth me, I am terrified that I may succumb to its will. This strange helm is my only respite, but it leaves me vulnerable.\r\n\r\nThere is also a constant wailing of ancient restless spirits, has this presence been keeping them from finding peace?",
       "extraction": "embedded_rdb_index",
-      "zh": "这是什么可怕的地方？一个雷鸣般的声音在我脑海中高喊，我听不懂它，仿佛它正以无言的急迫向我下令。它似乎既想催促我，又想安抚我，我害怕自己会屈从于它的意志。只有这顶奇异的全盔能让我喘息，但戴着它又会使我无力自保。\r\n\r\n那些古老而不安的灵魂也在不停哀嚎。难道正是这个存在让它们无法安息？",
+      "zh": "这是什么可怕的地方？一个雷鸣般的声音在我脑海中高喊，我听不懂它，仿佛它正以无言的急迫向我下令。它似乎既想催促我，又想安抚我，我害怕自己会屈从于它的意志。只有这顶奇异的半盔能让我喘息，但戴着它又会使我无力自保。\r\n\r\n那些古老而不安的灵魂也在不停哀嚎。难道正是这个存在让它们无法安息？",
       "status": "translated_not_visual_verified"
     },
     {
@@ -898,7 +898,7 @@
       "length": 576,
       "en": "These golems have proven an impassable barrier for me, I must turn back. I was shocked and dismayed to see them animate. At first I thought them to be lifeless constructs, a product of magics that I cannot fathom, and yet I sense something from them. Being versed in necromancy as I am, I fear these may be the result of something horrible, far worse than the practices of my art.\r\n\r\nWhat if all that I see here is explained by the harvesting souls as a source of power? Minds reduced and locked in the eternal torment of serving some mundane purpose. The notion is frightful.",
       "extraction": "embedded_rdb_index",
-      "zh": "这些魔像成了我无法逾越的障碍，我必须回头。看到它们活动起来，我震惊而沮丧。起初我以为它们是没有生命的造物，由我无法理解的魔法驱动，可我却从它们身上感到了什么。即使我精通死灵术，也害怕它们出自某种可怕之事，比我所行之术还要邪恶得多。\r\n\r\n如果这里的一切，都是靠收割灵魂作为力量来源呢？心智被削弱、被囚禁，在永恒的折磨中为某种凡俗用途效劳。这个念头令人胆寒。",
+      "zh": "这些魔像成了我无法逾越的障碍，我必须回头。看到它们活动起来，我震惊而沮丧。起初我以为它们是没有生命的造物，由我无法理解的魔法驱动，可我却从它们身上感到了什么。以我对死灵术的了解，这些魔像恐怕出自某种可怕之事，比我所行之术还要邪恶得多。\r\n\r\n如果这里的一切，都是靠收割灵魂作为力量来源呢？心智被削弱、被囚禁，在永恒的折磨中为某种凡俗用途效劳。这个念头令人胆寒。",
       "status": "translated_not_visual_verified"
     },
     {
@@ -1116,48 +1116,48 @@
       "length": 547,
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use {®Exanima.Unknown.HimHer} as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and {®Exanima.Unknown.HisHers} are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
       "extraction": "embedded_rdb_index",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以{®Exanima.Unknown.HimHer}为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与{®Exanima.Unknown.HisHers}陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以{®Exanima.Unknown.HimHer}为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与{®Exanima.Unknown.HisHers}陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "status": "translated_not_visual_verified"
     },
     {
       "id": "exanima08.rfc:rdb:9:expanded:0",
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use him as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and his are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以他为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与他的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以他为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与他的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
       "id": "exanima08.rfc:rdb:9:expanded:1",
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use him as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and hers are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以他为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以他为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
       "id": "exanima08.rfc:rdb:9:expanded:2",
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use him as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and her are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以他为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以他为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
       "id": "exanima08.rfc:rdb:9:expanded:3",
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use her as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and his are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以她为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与他的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以她为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与他的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
       "id": "exanima08.rfc:rdb:9:expanded:4",
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use her as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and hers are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以她为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以她为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
       "id": "exanima08.rfc:rdb:9:expanded:5",
       "en": "The time has come, my body is failing. I am certain now that Thaven must be stopped, but I cannot trust his agent to understand, and so I must complete one more dreadful act. I will try to use her as a vessel even as I die. It is not what I sought, but I believe it will work. I fear it won't be long before my mind and her are locked in a battle that neither may survive. I must make haste to reach the surface, find sympathetic ears among the Order and warn against the actions of Thaven, and my own.",
-      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。即便身死，我也要尝试以她为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
+      "zh": "时候到了，我的身体正在衰竭。如今我确信，必须阻止塞文，但我不能相信他的代理人能够理解，所以我还得做最后一件可怕的事。临终之际，我会尝试以她为容器。这并非我原本的目标，但我相信它能成功。恐怕用不了多久，我的心智就会与她的心智陷入一场可能同归于尽的争斗。我必须尽快回到地表，在教团中找到愿意倾听的人，警告他们提防塞文的行径，也包括我自己的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },

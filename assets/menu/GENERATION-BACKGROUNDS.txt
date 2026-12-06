@@ -1,0 +1,12 @@
+Background title atlas, 2026-12-06.
+Tool: built-in image_gen, transparent background requested.
+Reference: assets/menu/menu-zh-extra-alpha-clean.png (style and finish).
+Selected generated output: exec-358e1622-c75a-4262-9ce7-2edbc7873d16.png.
+Raw output copied byte-for-byte to menu-zh-background-titles.png.
+Chinese labels: VILLAGER = 村民; UNKNOWN = 无名者.
+The existing 14 labels and both existing texture pages are unchanged.
+Alpha-only cleanup follows the previously user-authorized pipeline, with
+the original generated pixels retained as provenance. See ALPHA-CLEANUP.json.
+
+Exact prompt:
+Use case: text-localization / style-transfer. Edit the provided transparent Chinese metallic menu atlas into a NEW sibling atlas containing exactly TWO rows only. Replace all five old labels with the following exact Simplified Chinese text, top to bottom: 村民 ; 无名者 . Keep the same Exanima medieval cold dark pewter/silver Song/Ming serif typography, calm satin-gray broad faces, restrained shallow bevel, subtle upper-left highlights, small dark side depth. The first row has exactly two characters 村民; the second row exactly three characters 无名者. Equal character size in both rows, centered horizontally, one straight horizontal line per label. Use a 1024x1024 square canvas, row centers approximately y=280 and y=730, character ink height about 210 pixels; leave at least 100 pixels clear transparent margins and broad transparent spacing. Entire characters must be intact and separate, no overlap. This is an actual in-game RGBA sprite atlas shown at 35-70 pixel glyph height, so clean smooth antialiased outer contours and clear interior cutouts matter most. Match the supplied reference's quiet dark silver material, no bright white outline, halo, jagged speckles, dust, grain, pits, detached tiny alpha fragments, sparkles, outer glow or drop shadow cloud. Background must be genuinely fully transparent alpha zero, including between and inside glyphs. Do not render a checkerboard or black/colored matte. No English, numbers, third row, extra caption, frame, ornaments or logo. Keep the original source file unchanged; output a new two-label atlas.

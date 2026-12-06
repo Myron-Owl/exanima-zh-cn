@@ -10,11 +10,14 @@
 #include "unicode.h"
 #include "version_profiles.h"
 #include "compatibility.h"
+#include "camera_feature.h"
+#include "camera_native.h"
 
 static HMODULE self;
 static unsigned char *base;
 static const ZhGameVersion *version;
 static ZhCompatResult auto_version;
+static char verified_exe_sha256[65];
 static HANDLE logfile = INVALID_HANDLE_VALUE;
 static SRWLOCK log_lock = SRWLOCK_INIT;
 static LONG initialized;
@@ -45,6 +48,7 @@ static const ZhGameVersion *verify_exe(void) {
     }
     if(BCryptFinishHash(hash,digest,32,0)<0) goto done;
     char hex[65]; for(int i=0;i<32;i++) sprintf(hex+i*2,"%02x",digest[i]);
+    memcpy(verified_exe_sha256,hex,sizeof(verified_exe_sha256));
     log_line("Executable SHA256: %s",hex);
     matched=zh_find_version(hex);
     if(!matched) {
@@ -73,6 +77,9 @@ done:
 }
 
 typedef struct { void *entry; void *replacement; unsigned char signature[24]; size_t size; void *trampoline; } Hook;
+#ifdef ZH_VERIFY
+static size_t verify_prepared_hooks,verify_install_transactions;
+#endif
 static void jump(void *at,void *target) {
     unsigned char data[14]={0xff,0x25,0,0,0,0};
     memcpy(data+6,&target,8); memcpy(at,data,14);
@@ -80,6 +87,9 @@ static void jump(void *at,void *target) {
 // Draw prologues have no relative operands. Width prologues contain only a
 // short branch to byte 14, which remains the continuation jump in the copy.
 static BOOL prepare_hook(Hook *hook) {
+#ifdef ZH_VERIFY
+    verify_prepared_hooks++;
+#endif
     if(memcmp(hook->entry,hook->signature,hook->size)) return FALSE;
     hook->trampoline=VirtualAlloc(NULL,64,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);
     if(!hook->trampoline) return FALSE;
@@ -90,6 +100,9 @@ static BOOL prepare_hook(Hook *hook) {
         FlushInstructionCache(GetCurrentProcess(),hook->trampoline,64);
 }
 static BOOL install_hooks(Hook *hooks,size_t count) {
+#ifdef ZH_VERIFY
+    verify_install_transactions++;
+#endif
     // Pause existing peer threads, refusing to overwrite an active prologue.
     HANDLE snapshot=CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD,0);
     if(snapshot==INVALID_HANDLE_VALUE) return FALSE;
@@ -114,6 +127,7 @@ static BOOL install_hooks(Hook *hooks,size_t count) {
     DWORD protections[16]; size_t writable=0;
     if(count>16) ok=FALSE;
     if(ok) for(size_t i=0;i<count;i++) {
+        if(memcmp(hooks[i].entry,hooks[i].signature,hooks[i].size)) {ok=FALSE;break;}
         if(!VirtualProtect(hooks[i].entry,hooks[i].size,PAGE_EXECUTE_READWRITE,&protections[i])) {ok=FALSE;break;}
         writable++;
     }
@@ -122,7 +136,9 @@ static BOOL install_hooks(Hook *hooks,size_t count) {
         memset((char*)hooks[i].entry+14,0x90,hooks[i].size-14);
         FlushInstructionCache(GetCurrentProcess(),hooks[i].entry,hooks[i].size);
     }
-    for(size_t i=0;i<writable;i++) {DWORD unused; VirtualProtect(hooks[i].entry,hooks[i].size,protections[i],&unused);}
+    // Reverse order also restores the original protection when hook ranges
+    // happen to share a page.
+    for(size_t i=writable;i>0;i--) {DWORD unused; VirtualProtect(hooks[i-1].entry,hooks[i-1].size,protections[i-1],&unused);}
     while(used) {HANDLE t=threads[--used];ResumeThread(t);CloseHandle(t);}
     CloseHandle(snapshot); return ok;
 }
@@ -175,6 +191,43 @@ static void install_optional_menu(void) {
     if(!install_hooks(&hook,1)) {log_line("MENU ART FALLBACK: optional hook not installed.");return;}
     log_line("Verified optional menu artwork hook: draw=%x width=%x params=%x; original menu sizing unchanged.",
              menu_sites.draw_rva,menu_sites.width_rva,menu_sites.params_rva);
+}
+static void install_optional_camera(void) {
+    /* Deliberately disabled for every version and saved preference. Keep the
+     * implementation available for later work, but do not prepare either the
+     * settings extension or camera behaviour, read preferences, or apply state. */
+    const BOOL disabled=TRUE;
+    if(disabled) {
+        log_line("CAMERA FEATURE DISABLED: settings extension and automatic camera are both inactive; stored preferences ignored.");
+        return;
+    }
+    ZhCameraHookSpec specs[3]={0};size_t count=2;
+    if(!zh_camera_feature_prepare(self,base,verified_exe_sha256,log_line,
+                                 zh_camera_native_set,specs,&count) || count!=2) {
+        log_line("CAMERA FEATURE: settings extension unavailable; ordinary localization remains active.");return;
+    }
+    if(!zh_camera_native_prepare(base,verified_exe_sha256,log_line,specs+count)) {
+        log_line("CAMERA FEATURE: body-follow camera contract unavailable; no camera hooks installed.");return;
+    }
+    count++;
+    Hook hooks[3]={0};
+    for(size_t i=0;i<count;i++) {
+        if(specs[i].size<14 || specs[i].size>sizeof(hooks[i].signature) ||
+           !specs[i].replacement || !specs[i].original) {
+            log_line("CAMERA FEATURE: invalid optional hook descriptor; no camera hooks installed.");return;
+        }
+        hooks[i].entry=base+specs[i].rva;hooks[i].replacement=specs[i].replacement;
+        hooks[i].size=specs[i].size;memcpy(hooks[i].signature,specs[i].signature,specs[i].size);
+        if(!prepare_hook(hooks+i)) {
+            log_line("CAMERA FEATURE: trampoline validation failed; no camera hooks installed.");return;
+        }
+    }
+    for(size_t i=0;i<count;i++) *specs[i].original=hooks[i].trampoline;
+    if(!install_hooks(hooks,count)) {
+        log_line("CAMERA FEATURE: optional transaction refused; no camera hooks installed.");return;
+    }
+    zh_camera_feature_sync_native();
+    log_line("CAMERA FEATURE: three verified g-only hooks installed; camera preference applied.");
 }
 static uint64_t seen[4096];
 static size_t seen_count;
@@ -285,7 +338,7 @@ __declspec(dllexport) BOOL WINAPI ExanimaZhInitialize(void) {
     original_block_lines=(BlockLinesFn)hooks[10].trampoline;
     if(!install_hooks(hooks,count)) {log_line("Could not safely install hooks; English passthrough.");return FALSE;}
     log_line("Verified %zu text/width hooks installed.",count);
-    install_optional_menu();return TRUE;
+    install_optional_menu();install_optional_camera();return TRUE;
 }
 BOOL WINAPI DllMain(HINSTANCE instance,DWORD reason,LPVOID reserved) {
     (void)reserved;

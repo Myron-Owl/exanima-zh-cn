@@ -238,6 +238,40 @@
         760,
         1335
       ]
+    },
+    {
+      "en": "VILLAGER",
+      "zh": "村民",
+      "page": 2,
+      "rect": [
+        283,
+        229,
+        968,
+        580
+      ],
+      "ink_rect": [
+        303,
+        249,
+        948,
+        560
+      ]
+    },
+    {
+      "en": "UNKNOWN",
+      "zh": "无名者",
+      "page": 2,
+      "rect": [
+        115,
+        696,
+        1138,
+        1047
+      ],
+      "ink_rect": [
+        135,
+        716,
+        1118,
+        1027
+      ]
     }
   ],
   "generation": {
@@ -245,14 +279,15 @@
     "date": "2026-12-06",
     "style": "Refined silver/pewter Song/Ming lettering; reduced bevel and highlight contrast; generated transparent edges",
     "prompt_file": "GENERATION.txt",
-    "revision": "alpha-clean-1",
+    "revision": "alpha-clean-background-titles-1",
     "refinement_prompt_file": "GENERATION-SMOOTH.txt",
     "alpha_processing": {
       "tool": "tools/clean_menu_alpha.py",
       "cutoff": 31,
       "core": 128,
       "provenance": "ALPHA-CLEANUP.json"
-    }
+    },
+    "background_title_prompt_file": "GENERATION-BACKGROUNDS.txt"
   },
   "runtime": "RGBA sprite atlas; original text measurement, click regions, tint and hover behavior preserved",
   "pages": [
@@ -267,6 +302,12 @@
       "image_sha256": "73e5a7b6e015098265295791cf1c52230955ea5ea72fcaeda4de1a4dd3dd5c94",
       "width": 1122,
       "height": 1402
+    },
+    {
+      "image": "menu-zh-background-titles-alpha-clean.png",
+      "image_sha256": "e022f0d395c0a590b36d0a83f750719377d59ba552fc1c907503563c658668e6",
+      "width": 1254,
+      "height": 1254
     }
   ]
 }

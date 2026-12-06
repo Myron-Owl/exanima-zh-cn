@@ -90,3 +90,5 @@ python -B -X utf8 tools/verify_game_version.py --game-dir "<游戏目录>" --dic
 自动兼容的范围、验证方法与外部配置补救流程见 [自动兼容说明](AUTO_COMPATIBILITY.md)。
 
 中文金属菜单的图片、格式与实机验证范围见 [菜单图片维护说明](MENU_ART.md)。完整构建包含 `verify_menu_detection.py` 和 `verify_menu_art.py`；实际 g EXE 的只读检测需另行传入本机路径，不是常规构建依赖。
+
+自动镜头实验当前已停用，记录见 [AUTO_CAMERA.md](AUTO_CAMERA.md)。完整构建保留实验源码回归，并验证运行时不准备或安装设置及镜头入口；玩家自行产生的 `ExanimaZh/preferences.ini` 保留且不进入 ZIP。
