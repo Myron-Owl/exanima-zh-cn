@@ -5,6 +5,36 @@ ROOT=Path(__file__).resolve().parents[1]
 def read(name):return json.loads((ROOT/name).read_text(encoding='utf-8'))
 def write(name,rows):
     (ROOT/'translations'/name).write_text(json.dumps({'language':'zh-CN','entries':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def dialogue_line_rules(dialogue,reserved_rows=()):
+    """Derive exact subtitle strings without changing translations or scoped keys."""
+    reserved={}
+    for row in [*dialogue,*reserved_rows]:
+        reserved.setdefault(row['en'],set()).add(row['zh'])
+    rules={}
+    tokens=lambda text:re.findall(r'\{[^}]+\}|\[[^\]]*\]|@WEAR\d+:|\x10',text)
+    for row in dialogue:
+        if not re.search(r'[\r\n]',row['en']):continue
+        english=re.split(r'\r\n|\r|\n',row['en'])
+        chinese=re.split(r'\r\n|\r|\n',row['zh'])
+        if len(english)!=len(chinese):
+            raise ValueError(f'Dialogue line count mismatch: {row["en"]!r}')
+        for en,zh in zip(english,chinese):
+            if not en.strip() and not zh.strip():continue
+            if not en.strip() or not zh.strip() or tokens(en)!=tokens(zh):
+                raise ValueError(f'Dialogue line/control mismatch: {en!r}')
+            # Keep the exact line plus its finite trailing-space variant.
+            # Never trim arbitrary runtime text or match arbitrary substrings.
+            for source,target in ((en,zh),(en.rstrip(),zh.rstrip())):
+                if source in reserved:
+                    if reserved[source]!={target}:
+                        raise ValueError(f'Dialogue line conflicts with existing translation: {source!r}')
+                    # Existing keys may be pointer-scoped. Do not add a global fallback.
+                    continue
+                if source in rules and rules[source]!=target:
+                    raise ValueError(f'Ambiguous dialogue line: {source!r}')
+                rules[source]=target
+    return rules
+
 def main():
     source=read('build/catalog/dialogue-sources.json');by_id={str(r['offset']):r for r in source}
     mapping=read('translations/dialogue_by_offset.json')
@@ -21,6 +51,11 @@ def main():
     def add(en,zh):
         if en in generated:assert generated[en]==zh,(en,generated[en],zh)
         generated[en]=zh
+    from stage_preview import INPUTS
+    reserved=[row for name in INPUTS if name not in ('dialogue.json','runtime_generated.json')
+              for row in read('translations/'+name)['entries']]
+    fragments=dialogue_line_rules(dialogue,reserved)
+    for en,zh in fragments.items():add(en,zh)
     for kind,terms in read('translations/item_grammar.json').items():
         for en,zh in terms.items():add('@item.'+kind+':'+en,zh)
     for en,zh in read('translations/message_templates.json').items():
@@ -56,5 +91,5 @@ def main():
         generated.setdefault('@item.base:'+a,b)
     rows=[{'id':'generated.runtime.'+str(i),'en':en,'zh':zh,'source':'generated_runtime_rule','status':'translated_not_visual_verified'} for i,(en,zh) in enumerate(sorted(generated.items()))]
     write('runtime_generated.json',rows)
-    print(json.dumps({'dialogue_source_records':len(dialogue),'dialogue_unique':len(by_en),'runtime_rules':len(rows),'item_bases':sum(r['en'].startswith('@item.base:') for r in rows)}))
+    print(json.dumps({'dialogue_source_records':len(dialogue),'dialogue_unique':len(by_en),'dialogue_line_rules':len(fragments),'runtime_rules':len(rows),'item_bases':sum(r['en'].startswith('@item.base:') for r in rows)}))
 if __name__=='__main__':main()

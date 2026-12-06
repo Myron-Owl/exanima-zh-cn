@@ -3,6 +3,20 @@ from pathlib import Path
 import json,os,re,shutil,struct,subprocess
 from stage_preview import select,ROOT
 from build_support import find_zig,compiler_environment
+from compile_runtime import dialogue_line_rules
+
+# Derived subtitles must not guess between translations or weaken scoped keys.
+sample=[{'en':'First line.\r\nSecond line.','zh':'第一句。\r\n第二句。'}]
+assert dialogue_line_rules(sample)=={'First line.':'第一句。','Second line.':'第二句。'}
+scoped=[{'en':'Second line.','zh':'第二句。','source_rva':0x305150}]
+assert 'Second line.' not in dialogue_line_rules(sample,scoped)
+for rows,reserved in ((sample,[{'en':'Second line.','zh':'另一句。'}]),
+                      (sample+[{'en':'Other line.\r\nSecond line.','zh':'别的话。\r\n不同译法。'}],[]),
+                      ([{'en':'First.\r\nSecond.','zh':'只有一句。'}],[]),
+                      ([{'en':'Hello {Actor[1].Name}.\r\nBye.','zh':'你好。\r\n再见{Actor[1].Name}。'}],[])):
+    try:dialogue_line_rules(rows,reserved)
+    except ValueError:pass
+    else:raise AssertionError('Unsafe or ambiguous dialogue splitting was accepted')
 
 out=ROOT/'build/translation-tests';out.mkdir(exist_ok=True)
 for name in ('fonts/ui.zhf','translations/ui.utf8'):
@@ -12,6 +26,24 @@ subprocess.run([str(find_zig()),'cc','-target','x86_64-windows-gnu','-DZH_VERIFY
                '-O2','-Wall','-Wextra','-Werror',str(ROOT/'native/unicode_verify.c'),str(ROOT/'native/unicode.c'),
                '-lopengl32','-o',str(out/'verify.exe')],env=compiler_environment(),check=True)
 enabled,_,_=select();cases=[]
+# Independent regression for Derrin's subtitle when entering the second floor.
+cases.extend([
+    ('Why are we going deeper?','为什么越走越深了？'),
+    ('I thought we were trying to get out.','我以为我们是要出去。'),
+    ('Why are we going deeper?\r\nI thought we were trying to get out.','为什么越走越深了？\r\n我以为我们是要出去。'),
+    ('I thought we were trying to get out. Unexpected appended body.',''),
+    ('I thought we were trying to get out',''),
+    ('we were trying to get out.',''),
+    ('Why are we going deeper?\r\nA totally unknown new dialogue line.',''),
+    ('But you can call me Fran\u00e7ois.','不过你可以叫我Fran\u00e7ois。'),
+    ('But you can call me [red]Fred[/red].',''),
+])
+dialogue=json.loads((ROOT/'translations/dialogue.json').read_text(encoding='utf-8'))['entries']
+for row in dialogue:
+    if not re.search(r'[\r\n]',row['en']):continue
+    for en,zh in zip(re.split(r'\r\n|\r|\n',row['en']),re.split(r'\r\n|\r|\n',row['zh'])):
+        if not en.strip():continue
+        if '{Actor[' not in en:cases.extend(((en,zh),(en.rstrip(),zh.rstrip())))
 for row in enabled:
     if not row.get('source_rva'):cases.append((row['en'],row['zh']))
     if '{Actor[' in row['en']:

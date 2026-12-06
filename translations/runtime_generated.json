@@ -4665,113 +4665,694 @@
     },
     {
       "id": "generated.runtime.666",
+      "en": "A spy? No!",
+      "zh": "密探？不是！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.667",
+      "en": "Alright, let's keep going.",
+      "zh": "好吧，继续走。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.668",
       "en": "An encased black crystal.",
       "zh": "一块装在外壳中的黑色水晶。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.667",
+      "id": "generated.runtime.669",
       "en": "An encased crystal emitting a blue glow.",
       "zh": "一块装在外壳中、散发蓝光的水晶。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.668",
+      "id": "generated.runtime.670",
       "en": "An encased crystal emitting a blue glow.\r\n\r\n",
       "zh": "一块装在外壳中、散发蓝光的水晶。\r\n\r\n",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.669",
+      "id": "generated.runtime.671",
       "en": "An encased crystal emitting a faint blue glow.",
       "zh": "一块装在外壳中、散发微弱蓝光的水晶。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.670",
+      "id": "generated.runtime.672",
       "en": "An encased crystal emitting a faint blue glow.\r\n\r\n",
       "zh": "一块装在外壳中、散发微弱蓝光的水晶。\r\n\r\n",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.671",
+      "id": "generated.runtime.673",
       "en": "An encased crystal emitting an intense blue glow.",
       "zh": "一块装在外壳中、散发强烈蓝光的水晶。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.672",
+      "id": "generated.runtime.674",
       "en": "An encased crystal emitting an intense blue glow.\r\n\r\n",
       "zh": "一块装在外壳中、散发强烈蓝光的水晶。\r\n\r\n",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.673",
+      "id": "generated.runtime.675",
+      "en": "But I guess I am more curious than I'm wise.",
+      "zh": "不过我的好奇心大概确实比脑子好使。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.676",
+      "en": "But you can call me {Actor[1].Name}.",
+      "zh": "不过你可以叫我{Actor[1].Name}。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.677",
+      "en": "Clever that.",
+      "zh": "说得真妙。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.678",
+      "en": "Demons!",
+      "zh": "恶魔！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.679",
+      "en": "Find your courage.",
+      "zh": "鼓起勇气来。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.680",
+      "en": "For a moment I thought she recognised me too.",
+      "zh": "有一瞬间，我觉得她也认出了我。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.681",
+      "en": "Gods below, I guess you're right.",
+      "zh": "地下诸神啊，你说得对。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.682",
+      "en": "Gods below, that...",
+      "zh": "地下诸神啊，那……",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.683",
+      "en": "Gods below, that... ",
+      "zh": "地下诸神啊，那……",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.684",
+      "en": "Good luck.",
+      "zh": "祝你好运。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.685",
+      "en": "Good you're feeling stronger though.",
+      "zh": "不过你感觉变强了，终归是好事。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.686",
+      "en": "Ha.",
+      "zh": "哈。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.687",
+      "en": "Help?",
+      "zh": "帮助？",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.688",
+      "en": "I did, and they found me. And so here I am.",
+      "zh": "我找到了他们，他们也发现了我，所以我就到这儿了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.689",
+      "en": "I don't know.",
+      "zh": "我不知道。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.690",
+      "en": "I don't think so.",
+      "zh": "我可不这么觉得。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.691",
+      "en": "I don't want any trouble.",
+      "zh": "我不想惹任何麻烦。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.692",
+      "en": "I guess, sometimes. People act normal near me, I hear things, they tell me things.",
+      "zh": "有时候也算吧。人们在我身边很自在，我能听到消息，他们也愿意告诉我事情。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.693",
+      "en": "I just have doubts.",
+      "zh": "只是有点疑虑。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.694",
+      "en": "I must be going.",
+      "zh": "我得走了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.695",
+      "en": "I need to leave this place.",
+      "zh": "我得离开这里。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.696",
+      "en": "I thought I knew some others, but with her I was sure.",
+      "zh": "我觉得其他几个也有些眼熟，但她我是认准了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.697",
+      "en": "I thought we were trying to get out.",
+      "zh": "我以为我们是要出去。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.698",
+      "en": "I thought you would attack me.",
+      "zh": "我以为你会攻击我。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.699",
+      "en": "I told you!",
+      "zh": "我早说过！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.700",
+      "en": "I wasn't saying you did...",
+      "zh": "我没说你做了什么……",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.701",
+      "en": "I won't cause any trouble.",
+      "zh": "我不会惹麻烦的。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.702",
+      "en": "I won't harm you.",
+      "zh": "我不会伤害你。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.703",
+      "en": "I'm Derrin. I'm just a farm hand.",
+      "zh": "我叫德林，只是个农场帮工。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.704",
+      "en": "I'm afraid I don't remember much, but you can call me {Actor[1].Name}.",
+      "zh": "我恐怕记不起多少事，不过你可以叫我{Actor[1].Name}。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.705",
+      "en": "I'm sorry, I'm very confused.",
+      "zh": "抱歉，我现在很迷糊。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.706",
+      "en": "If you got thrown in like me, you maybe hit your noggin.",
+      "zh": "如果你也像我一样被扔下来，可能撞到了脑袋。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.707",
+      "en": "In truth I thought I could find the bandits and report what I saw.",
+      "zh": "其实我想找到那些强盗，把看到的汇报上去。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.708",
+      "en": "It is plain. Tell me it isn't so.",
+      "zh": "这不是明摆着吗？你倒说说不是这么回事。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.709",
+      "en": "Let's just get out of here.",
+      "zh": "我们还是先出去吧。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.710",
+      "en": "Me neither.",
+      "zh": "我也没有恶意。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.711",
+      "en": "My name is Derrin.",
+      "zh": "我叫德林。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.712",
+      "en": "No! Please!",
+      "zh": "不要！求你了！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.713",
+      "en": "No?",
+      "zh": "不会吧？",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.714",
+      "en": "Not much I hope.",
+      "zh": "希望别有太多。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.715",
+      "en": "Oh, I don't like this.",
+      "zh": "哦，我不喜欢这里。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.716",
+      "en": "Oh. Alright then.",
+      "zh": "哦，那好吧。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.717",
+      "en": "Perhaps.",
+      "zh": "也许吧。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.718",
+      "en": "Please let's leave this place.",
+      "zh": "求你了，离开这个地方吧。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.719",
+      "en": "Reckon you did too and hit your head.",
+      "zh": "估计你也一样，还撞到了头。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.720",
+      "en": "Right.",
+      "zh": "好吧。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.721",
+      "en": "Shaper. Think I heard that before. Didn't know what it was.",
+      "zh": "塑形者。我好像听过，不知道是什么意思。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.722",
+      "en": "So you are a thaumer!",
+      "zh": "所以你就是异能法师！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.723",
+      "en": "Sorry I asked.",
+      "zh": "抱歉多问了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.724",
+      "en": "Sorry for all the asking, always been a bit curious.",
+      "zh": "抱歉问了这么多，我一直有点好奇。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.725",
+      "en": "Sorry, I don't know what came over me.",
+      "zh": "抱歉，我不知道刚才是怎么了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.726",
+      "en": "Sure, this is normal stuff people know.",
+      "zh": "是啊，这些都是普通人知道的常识。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.727",
+      "en": "Thank you!",
+      "zh": "谢谢你！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.728",
+      "en": "That can forget you stuff.",
+      "zh": "那会让人忘事。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.729",
+      "en": "That dead one, I knew her. It was Marlia.",
+      "zh": "那个死人，我认识她，是玛莉娅。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.730",
+      "en": "That may well be.",
+      "zh": "很可能是这样。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.731",
+      "en": "That monster!",
+      "zh": "那个怪物！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.732",
+      "en": "That would be a binding, and that's not how it works. You can't just create light or a force, it must be borrowed from somewhere.",
+      "zh": "那叫联结，但原理不是这样的。光和力都不能凭空产生，必须从别处借来。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.733",
+      "en": "That's not funny!",
+      "zh": "一点也不好笑！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.734",
+      "en": "That's not like what you did though.",
+      "zh": "可那跟你刚才做的也不一样啊。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.735",
+      "en": "That's not what I meant.",
+      "zh": "我不是那个意思。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.736",
       "en": "The crystal is tightly clamped in the device, but can removed.",
       "zh": "水晶被牢牢夹在装置中，但可以取出。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.674",
+      "id": "generated.runtime.737",
       "en": "The crystal is tightly clamped in the device, but can removed.\r\n\r\n",
       "zh": "水晶被牢牢夹在装置中，但可以取出。\r\n\r\n",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.675",
+      "id": "generated.runtime.738",
       "en": "The crystal seems to be fused to the device and cannot be removed.",
       "zh": "水晶似乎已与装置融为一体，无法取出。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.676",
+      "id": "generated.runtime.739",
       "en": "The label on this bottle reads:\r\n[algn=2][scrp=i][tcol=FFF1CC]\r\nNephil's Elixir of Warding\r\n[/tcol]\r\nWards against and soothes pain, whether it be of tooth, of joint or any ailment or injury. It may cause a mild drowsiness.\r\n[scrp=n][algn=0]\r\n\r\nThe bottle is empty.",
       "zh": "瓶上的标签写着：\r\n[algn=2][scrp=i][tcol=FFF1CC]\r\n奈菲尔护佑灵药\r\n[/tcol]\r\n预防并缓解疼痛，无论牙痛、关节痛，还是疾病与外伤引起的疼痛。服用后可能略感困倦。\r\n[scrp=n][algn=0]\r\n\r\n瓶子是空的。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.677",
+      "id": "generated.runtime.740",
       "en": "The label on this bottle reads:\r\n[algn=2][scrp=i][tcol=FFF1CC]\r\nNephil's Elixir of Warding\r\n[/tcol]\r\nWards against and soothes pain, whether it be of tooth, of joint or any ailment or injury. It may cause a mild drowsiness.\r\n[scrp=n][algn=0]\r\n\r\nThe cork is sealed with wax and an oily liquid appears to be inside.",
       "zh": "瓶上的标签写着：\r\n[algn=2][scrp=i][tcol=FFF1CC]\r\n奈菲尔护佑灵药\r\n[/tcol]\r\n预防并缓解疼痛，无论牙痛、关节痛，还是疾病与外伤引起的疼痛。服用后可能略感困倦。\r\n[scrp=n][algn=0]\r\n\r\n瓶塞以蜡封住，里面似乎装着油状液体。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.678",
+      "id": "generated.runtime.741",
       "en": "The label on this bottle reads:\r\n[algn=2][scrp=i][tcol=FFF1CC]\r\nNephil's Elixir of Warding\r\n[/tcol]\r\nWards against and soothes pain, whether it be of tooth, of joint or any ailment or injury. It may cause a mild drowsiness.\r\n[scrp=n][algn=0]\r\n\r\nThe cork is sealed with wax and an oily liquid appears to be inside.\r\n\r\n",
       "zh": "瓶上的标签写着：\r\n[algn=2][scrp=i][tcol=FFF1CC]\r\n奈菲尔护佑灵药\r\n[/tcol]\r\n预防并缓解疼痛，无论牙痛、关节痛，还是疾病与外伤引起的疼痛。服用后可能略感困倦。\r\n[scrp=n][algn=0]\r\n\r\n瓶塞以蜡封住，里面似乎装着油状液体。\r\n\r\n",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.679",
+      "id": "generated.runtime.742",
       "en": "The thick substance in this jar emits a faint glow and has a pungent but somehow inviting odour.",
       "zh": "罐内的黏稠物质散发着微光，气味刺鼻，却莫名地令人想要靠近。",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.680",
+      "id": "generated.runtime.743",
       "en": "The thick substance in this jar emits a faint glow and has a pungent but somehow inviting odour.\r\n\r\n",
       "zh": "罐内的黏稠物质散发着微光，气味刺鼻，却莫名地令人想要靠近。\r\n\r\n",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     },
     {
-      "id": "generated.runtime.681",
+      "id": "generated.runtime.744",
       "en": "There is a faintly glowing residue in this jar.",
       "zh": "罐里残留着一些微微发光的物质。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.745",
+      "en": "This isn't just some place.",
+      "zh": "这可不是普通的地方。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.746",
+      "en": "This requires great concentration, and as soon you stop renewing the link, it breaks.",
+      "zh": "这需要极度专注，一旦停止维持联系，联结就会断开。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.747",
+      "en": "We are deep below ground, the dead are risen and there are such things as this!",
+      "zh": "我们深入地下，死人复活，还有这样的东西！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.748",
+      "en": "We should leave this place.",
+      "zh": "我们应该离开这里。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.749",
+      "en": "We're not doing that!",
+      "zh": "我们不能这么干！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.750",
+      "en": "We're under ground. I was thrown down by bandits.",
+      "zh": "我们在地下。我被强盗扔下来了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.751",
+      "en": "We?",
+      "zh": "我们？",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.752",
+      "en": "Well Derrin, I'm not sure I even remember my own name.",
+      "zh": "德林，我好像连自己的名字都记不清了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.753",
+      "en": "Well, I hadn't given it thought. But look!",
+      "zh": "以前没仔细想过，可你看看！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.754",
+      "en": "Well, reckon I might not get another chance.",
+      "zh": "好吧，怕是以后再没机会问了。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.755",
+      "en": "Well...",
+      "zh": "嗯……",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.756",
+      "en": "What is this place?",
+      "zh": "这是什么地方？",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.757",
+      "en": "Why are we going deeper?",
+      "zh": "为什么越走越深了？",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.758",
+      "en": "Worried more like!",
+      "zh": "更多是担心吧！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.759",
+      "en": "Yeah?",
+      "zh": "真的？",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.760",
+      "en": "You pretend you don't know!",
+      "zh": "你装作不知道！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.761",
+      "en": "You're an arse.",
+      "zh": "你真是个混蛋。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.762",
+      "en": "You're going in first.",
+      "zh": "你先进去。",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.763",
+      "en": "You're mad!",
+      "zh": "你疯了！",
+      "source": "generated_runtime_rule",
+      "status": "translated_not_visual_verified"
+    },
+    {
+      "id": "generated.runtime.764",
+      "en": "You're not listening!",
+      "zh": "你根本没听进去！",
       "source": "generated_runtime_rule",
       "status": "translated_not_visual_verified"
     }
