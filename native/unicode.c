@@ -605,6 +605,70 @@ static BOOL upload_textures(void) {
     write_log("Unicode texture upload: %s, context=%p",ok?"OK":"FAILED - English fallback",context);
     return ok;
 }
+// The verified menu path uses ONE / ONE_MINUS_SRC_ALPHA. Keep disk/source
+// pixels straight, and convert only temporary upload buffers to premultiplied
+// RGBA so hidden RGB in low/zero-alpha pixels cannot become bright fringes.
+static unsigned char *menu_premultiply(const unsigned char *source,uint32_t width,uint32_t height) {
+    if(!source || !width || !height || width>4096 || height>4096) return NULL;
+    size_t count=(size_t)width*height;unsigned char *out=malloc(count*4);
+    if(!out) return NULL;
+    for(size_t i=0;i<count;i++) {
+        const unsigned char *pixel=source+i*4;unsigned char *target=out+i*4;
+        for(unsigned c=0;c<3;c++) target[c]=(unsigned char)((pixel[c]*pixel[3]+127)/255);
+        target[3]=pixel[3];
+    }
+    return out;
+}
+// Build straight-alpha mip sources by averaging coverage and weighting RGB by
+// coverage. Each completed level is separately premultiplied before upload.
+// Integer overlap areas include the final row/column of odd-sized pages.
+static unsigned char *menu_downsample(const unsigned char *source,uint32_t width,uint32_t height) {
+    if(!source || !width || !height || width>4096 || height>4096 || (width==1 && height==1)) return NULL;
+    uint32_t out_width=width>1?width/2:1,out_height=height>1?height/2:1;
+    unsigned char *out=malloc((size_t)out_width*out_height*4);
+    if(!out) return NULL;
+    for(uint32_t y=0;y<out_height;y++) for(uint32_t x=0;x<out_width;x++) {
+        uint32_t x0=x*width,x1=(x+1)*width,y0=y*height,y1=(y+1)*height;
+        uint64_t alpha=0,red=0,green=0,blue=0;
+        for(uint32_t sy=y0/out_height;sy<(y1+out_height-1)/out_height;sy++) {
+            uint32_t top=sy*out_height>y0?sy*out_height:y0;
+            uint32_t bottom=(sy+1)*out_height<y1?(sy+1)*out_height:y1;
+            for(uint32_t sx=x0/out_width;sx<(x1+out_width-1)/out_width;sx++) {
+                uint32_t left=sx*out_width>x0?sx*out_width:x0;
+                uint32_t right=(sx+1)*out_width<x1?(sx+1)*out_width:x1;
+                const unsigned char *pixel=source+((size_t)sy*width+sx)*4;
+                uint64_t covered=(uint64_t)(right-left)*(bottom-top)*pixel[3];
+                alpha+=covered;red+=covered*pixel[0];green+=covered*pixel[1];blue+=covered*pixel[2];
+            }
+        }
+        uint64_t area=(uint64_t)width*height;
+        unsigned char *pixel=out+((size_t)y*out_width+x)*4;
+        pixel[0]=alpha?(unsigned char)((red+alpha/2)/alpha):0;
+        pixel[1]=alpha?(unsigned char)((green+alpha/2)/alpha):0;
+        pixel[2]=alpha?(unsigned char)((blue+alpha/2)/alpha):0;
+        pixel[3]=(unsigned char)((alpha+area/2)/area);
+    }
+    return out;
+}
+static uint32_t menu_mip_limit(uint32_t page) {
+    uint32_t padding=UINT32_MAX,limit=0;
+    for(uint32_t i=0;i<menu_count;i++) if(menu_sprites[i].page==page) {
+        const MenuSprite *s=menu_sprites+i;
+        uint32_t sides[]={s->ink_x,s->ink_y,s->width-s->ink_x-s->ink_width,s->height-s->ink_y-s->ink_height};
+        for(unsigned j=0;j<4;j++) if(sides[j]<padding) padding=sides[j];
+    }
+    // Reserve two source footprints for the box filter plus bilinear sampling,
+    // including odd page dimensions. Existing 12px gutters allow levels 1..2;
+    // wider gutters may enable level 3, but never the very coarse atlas levels.
+    if(padding==UINT32_MAX) return 0;
+    while(limit<3) {
+        uint32_t w=menu_pages[page].width>>(limit+1),h=menu_pages[page].height>>(limit+1);
+        if(!w || !h || 2*((menu_pages[page].width+w-1)/w)>padding ||
+           2*((menu_pages[page].height+h-1)/h)>padding) break;
+        limit++;
+    }
+    return limit;
+}
 static BOOL upload_menu_texture(void) {
     HGLRC context=wglGetCurrentContext();
     if(!context || menu_texture_failure || !zh_menu_art_ready()) return FALSE;
@@ -623,24 +687,50 @@ static BOOL upload_menu_texture(void) {
     for(uint32_t i=0;i<menu_page_count;i++) {
         MenuPage *p=menu_pages+i;glBindTexture(GL_TEXTURE_2D,menu_textures[i]);
         glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D,0x813c,0);glTexParameteri(GL_TEXTURE_2D,0x813d,0); // BASE_LEVEL / MAX_LEVEL
         glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,0x812f);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,0x812f);
-        glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,p->width,p->height,0,GL_RGBA,GL_UNSIGNED_BYTE,menu_data+p->offset);
-        GLint width=0;glGetTexLevelParameteriv(GL_TEXTURE_2D,0,GL_TEXTURE_WIDTH,&width);
-        if(width!=(GLint)p->width || !menu_textures[i]) ok=FALSE;
+        unsigned char *premultiplied=menu_premultiply(menu_data+p->offset,p->width,p->height);
+        if(!premultiplied) {ok=FALSE;continue;}
+        glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,p->width,p->height,0,GL_RGBA,GL_UNSIGNED_BYTE,premultiplied);
+        free(premultiplied);
+        GLint width=0,height=0;glGetTexLevelParameteriv(GL_TEXTURE_2D,0,GL_TEXTURE_WIDTH,&width);
+        glGetTexLevelParameteriv(GL_TEXTURE_2D,0,GL_TEXTURE_HEIGHT,&height);
+        if(width!=(GLint)p->width || height!=(GLint)p->height || !menu_textures[i]) {ok=FALSE;continue;}
+        const unsigned char *previous=menu_data+p->offset;unsigned char *owned=NULL;
+        uint32_t mip_width=p->width,mip_height=p->height,limit=menu_mip_limit(i);BOOL mip_ok=TRUE;
+        for(uint32_t level=1;level<=limit;level++) {
+            unsigned char *next=menu_downsample(previous,mip_width,mip_height);
+            if(!next) {mip_ok=FALSE;break;}
+            free(owned);owned=next;previous=next;
+            mip_width=mip_width>1?mip_width/2:1;mip_height=mip_height>1?mip_height/2:1;
+            premultiplied=menu_premultiply(next,mip_width,mip_height);
+            if(!premultiplied) {mip_ok=FALSE;break;}
+            glTexImage2D(GL_TEXTURE_2D,(GLint)level,GL_RGBA8,mip_width,mip_height,0,GL_RGBA,GL_UNSIGNED_BYTE,premultiplied);
+            free(premultiplied);
+            width=height=0;glGetTexLevelParameteriv(GL_TEXTURE_2D,(GLint)level,GL_TEXTURE_WIDTH,&width);
+            glGetTexLevelParameteriv(GL_TEXTURE_2D,(GLint)level,GL_TEXTURE_HEIGHT,&height);
+            if(width!=(GLint)mip_width || height!=(GLint)mip_height) {mip_ok=FALSE;break;}
+        }
+        free(owned);
+        if(mip_ok && limit) {
+            glTexParameteri(GL_TEXTURE_2D,0x813d,(GLint)limit);
+            glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_LINEAR);
+            write_log("Menu texture page %u: alpha-aware mip levels 0..%u; trilinear minification.",i,limit);
+        } else if(limit) write_log("Menu mipmap unavailable on page %u; using original linear level 0.",i);
     }
     glBindTexture(GL_TEXTURE_2D,bound);glPixelStorei(GL_UNPACK_ALIGNMENT,unpack);glPixelStorei(GL_UNPACK_ROW_LENGTH,row);
     glPixelStorei(GL_UNPACK_SKIP_ROWS,skip_rows);glPixelStorei(GL_UNPACK_SKIP_PIXELS,skip_pixels);
     bind_buffer(0x88ec,pbo);active_texture(active);
     if(ok) menu_context=context;else menu_texture_failure=TRUE;
-    write_log("Menu texture upload: %s.",ok?"OK":"FAILED - original menu fallback");return ok;
+    write_log("Menu texture upload: %s; premultiplied RGBA for ONE / ONE_MINUS_SRC_ALPHA.",ok?"OK":"FAILED - original menu fallback");return ok;
 }
 BOOL zh_draw_menu(const char *source,float x,float y,int original_width,int quad_height) {
     const MenuSprite *s=find_menu_sprite(source);
     if(!s || !image_base || !isfinite(x) || !isfinite(y) || original_width<=0 || original_width>8192 ||
        quad_height<=0 || quad_height>1024 || !upload_menu_texture()) return FALSE;
-    // Reference title glyphs have their main strokes at y=29..102 in a 128px cell.
-    // Preserve aspect ratio and center inside the unchanged original hit rectangle.
-    float scale=(quad_height*(73.f/128.f))/s->ink_height;
+    // Enlarge Chinese strokes about 15% over the original 73px reference, while
+    // preserving aspect ratio, vertical center and the original click rectangle.
+    float scale=(quad_height*(84.f/128.f))/s->ink_height;
     float left=x+original_width*.5f-s->ink_width*scale*.5f-s->ink_x*scale;
     float top=y-quad_height*(62.5f/128.f)-s->ink_height*scale*.5f-s->ink_y*scale;
     float right=left+s->width*scale,bottom=top+s->height*scale;

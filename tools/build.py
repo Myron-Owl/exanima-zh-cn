@@ -17,7 +17,7 @@ COMPILE_STEPS = (
 BUILD_STEPS = ('build_native.py', 'build_font_atlas.py', 'compile_menu_art.py', 'stage_preview.py')
 VERIFY_STEPS = ('generate_version_profiles.py', 'verify_proxy.py', 'audit_batch.py',
                 'verify_font_coverage.py', 'verify_translations.py', 'verify_render_state.py', 'verify_compatibility.py',
-                'verify_menu_detection.py','verify_menu_art.py')
+                'verify_menu_detection.py','verify_menu_art.py','verify_menu_alpha.py')
 
 
 def read_json(path):
@@ -52,7 +52,8 @@ def check_inputs(zig):
                 'native/version_profiles.h', 'native/compatibility.c', 'native/compatibility.h',
                 'native/compatibility_verify.c', 'native/runtime_compat_verify.c', 'native/compatibility_contract.h', 'tools/compile_compatibility.py',
                 'data/versions.json', 'data/compatibility.json', 'release/README.txt',
-                'assets/menu/menu-art.json','assets/menu/menu-zh-metal-v2.png','assets/menu/menu-zh-extra.png',
+                'assets/menu/menu-art.json','assets/menu/menu-zh-metal-alpha-clean.png','assets/menu/menu-zh-extra-alpha-clean.png',
+                'assets/menu/ALPHA-CLEANUP.json','tools/clean_menu_alpha.py',
                 'native/menu_detection_verify.c','native/menu_art_verify.c']
     required += ['tools/' + name for name in (*COMPILE_STEPS, *BUILD_STEPS, *VERIFY_STEPS,
                                              'verify_game_version.py', 'package_m1.py', 'font_cmap.py')]

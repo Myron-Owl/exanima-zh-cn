@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "user_authorized_python_alpha_only": true,
+  "cutoff": 31,
+  "core": 128,
+  "rgb_and_core_alpha_unchanged": true,
+  "images": [
+    {
+      "input": "menu-zh-metal-smooth.png",
+      "output": "menu-zh-metal-alpha-clean.png",
+      "input_sha256": "4a6a06c8bc7c7d027d0b7f64a8ea9c0217998d2d674cd149fff31f1cbf3be2e3",
+      "output_sha256": "4baa177aa681949fea47a8834699c7cacea8c0ba19741788e9b5f00ca0d57a04",
+      "removed_original_low_alpha_pixels": 111062
+    },
+    {
+      "input": "menu-zh-extra-smooth.png",
+      "output": "menu-zh-extra-alpha-clean.png",
+      "input_sha256": "acce24c14dd8bafd9c3c1aaac0ff4b76b46137090b75fcc2b1a6bc82d1982f01",
+      "output_sha256": "73e5a7b6e015098265295791cf1c52230955ea5ea72fcaeda4de1a4dd3dd5c94",
+      "removed_original_low_alpha_pixels": 56540
+    }
+  ],
+  "notes": "Only alpha changed; no resizing, RGB modification, erosion, dilation, blur or image regeneration."
+}

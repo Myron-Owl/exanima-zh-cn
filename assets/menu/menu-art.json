@@ -5,16 +5,16 @@
       "en": "BEGIN",
       "zh": "开始",
       "rect": [
-        255,
-        51,
-        581,
-        217
+        238,
+        45,
+        596,
+        230
       ],
       "ink_rect": [
-        267,
-        63,
-        569,
-        205
+        258,
+        65,
+        576,
+        210
       ],
       "page": 0
     },
@@ -22,16 +22,16 @@
       "en": "CONTINUE",
       "zh": "继续",
       "rect": [
-        256,
-        262,
-        578,
-        423
+        240,
+        257,
+        593,
+        437
       ],
       "ink_rect": [
-        268,
-        274,
-        566,
-        411
+        260,
+        277,
+        573,
+        417
       ],
       "page": 0
     },
@@ -39,16 +39,16 @@
       "en": "ARENA",
       "zh": "竞技场",
       "rect": [
-        180,
-        472,
-        658,
-        636
+        166,
+        465,
+        672,
+        648
       ],
       "ink_rect": [
-        192,
-        484,
-        646,
-        624
+        186,
+        485,
+        652,
+        628
       ],
       "page": 0
     },
@@ -56,16 +56,16 @@
       "en": "MANUAL",
       "zh": "手册",
       "rect": [
-        258,
-        671,
-        579,
-        831
+        246,
+        664,
+        594,
+        845
       ],
       "ink_rect": [
-        270,
-        683,
-        567,
-        819
+        266,
+        684,
+        574,
+        825
       ],
       "page": 0
     },
@@ -73,16 +73,16 @@
       "en": "SETTINGS",
       "zh": "设置",
       "rect": [
-        255,
-        863,
-        582,
-        1022
+        245,
+        857,
+        594,
+        1034
       ],
       "ink_rect": [
-        267,
-        875,
-        570,
-        1010
+        265,
+        877,
+        574,
+        1014
       ],
       "page": 0
     },
@@ -90,16 +90,16 @@
       "en": "EXIT",
       "zh": "退出",
       "rect": [
-        256,
-        1055,
-        578,
-        1217
+        244,
+        1050,
+        590,
+        1231
       ],
       "ink_rect": [
-        268,
-        1067,
-        566,
-        1205
+        264,
+        1070,
+        570,
+        1211
       ],
       "page": 0
     },
@@ -107,16 +107,16 @@
       "en": "NEW CAREER",
       "zh": "新建生涯",
       "rect": [
-        115,
-        1242,
-        732,
-        1406
+        101,
+        1238,
+        741,
+        1418
       ],
       "ink_rect": [
-        127,
-        1254,
-        720,
-        1394
+        121,
+        1258,
+        721,
+        1398
       ],
       "page": 0
     },
@@ -124,16 +124,16 @@
       "en": "PRACTICE",
       "zh": "练习",
       "rect": [
-        261,
-        1443,
-        575,
-        1608
+        246,
+        1436,
+        589,
+        1621
       ],
       "ink_rect": [
-        273,
-        1455,
-        563,
-        1596
+        266,
+        1456,
+        569,
+        1601
       ],
       "page": 0
     },
@@ -141,16 +141,16 @@
       "en": "BACK",
       "zh": "返回",
       "rect": [
-        258,
-        1653,
-        575,
-        1814
+        245,
+        1647,
+        587,
+        1827
       ],
       "ink_rect": [
-        270,
-        1665,
-        563,
-        1802
+        265,
+        1667,
+        567,
+        1807
       ],
       "page": 0
     },
@@ -159,16 +159,16 @@
       "zh": "对战",
       "page": 1,
       "rect": [
-        345,
-        106,
-        761,
-        312
+        336,
+        97,
+        772,
+        322
       ],
       "ink_rect": [
-        357,
-        118,
-        749,
-        300
+        356,
+        117,
+        752,
+        302
       ]
     },
     {
@@ -176,16 +176,16 @@
       "zh": "新游戏",
       "page": 1,
       "rect": [
-        255,
-        367,
-        861,
-        572
+        245,
+        357,
+        871,
+        582
       ],
       "ink_rect": [
-        267,
-        379,
-        849,
-        560
+        265,
+        377,
+        851,
+        562
       ]
     },
     {
@@ -193,16 +193,16 @@
       "zh": "弃权",
       "page": 1,
       "rect": [
-        349,
-        618,
-        770,
-        829
+        338,
+        610,
+        780,
+        840
       ],
       "ink_rect": [
-        361,
+        358,
         630,
-        758,
-        817
+        760,
+        820
       ]
     },
     {
@@ -210,16 +210,16 @@
       "zh": "新手",
       "page": 1,
       "rect": [
-        349,
-        877,
-        770,
-        1086
+        339,
+        866,
+        779,
+        1096
       ],
       "ink_rect": [
-        361,
-        889,
-        758,
-        1074
+        359,
+        886,
+        759,
+        1076
       ]
     },
     {
@@ -227,36 +227,44 @@
       "zh": "专家",
       "page": 1,
       "rect": [
-        348,
-        1129,
-        771,
-        1343
+        341,
+        1120,
+        780,
+        1355
       ],
       "ink_rect": [
-        360,
-        1141,
-        759,
-        1331
+        361,
+        1140,
+        760,
+        1335
       ]
     }
   ],
   "generation": {
     "tool": "built-in image_gen",
     "date": "2026-12-06",
-    "style": "Original Exanima dark silver beveled menu lettering; simplified Chinese Song/Ming display text; transparent background",
-    "prompt_file": "GENERATION.txt"
+    "style": "Refined silver/pewter Song/Ming lettering; reduced bevel and highlight contrast; generated transparent edges",
+    "prompt_file": "GENERATION.txt",
+    "revision": "alpha-clean-1",
+    "refinement_prompt_file": "GENERATION-SMOOTH.txt",
+    "alpha_processing": {
+      "tool": "tools/clean_menu_alpha.py",
+      "cutoff": 31,
+      "core": 128,
+      "provenance": "ALPHA-CLEANUP.json"
+    }
   },
   "runtime": "RGBA sprite atlas; original text measurement, click regions, tint and hover behavior preserved",
   "pages": [
     {
-      "image": "menu-zh-metal-v2.png",
-      "image_sha256": "a9eb1946753892eb101bb7e449c4b13ab37f8f61bc22a8883a14563cccc4ae4d",
+      "image": "menu-zh-metal-alpha-clean.png",
+      "image_sha256": "4baa177aa681949fea47a8834699c7cacea8c0ba19741788e9b5f00ca0d57a04",
       "width": 836,
-      "height": 1881
+      "height": 1882
     },
     {
-      "image": "menu-zh-extra.png",
-      "image_sha256": "53a9298f091a5c3fe999e94fb649e559ba2bf5310414842b0ab6f989c6c26b51",
+      "image": "menu-zh-extra-alpha-clean.png",
+      "image_sha256": "73e5a7b6e015098265295791cf1c52230955ea5ea72fcaeda4de1a4dd3dd5c94",
       "width": 1122,
       "height": 1402
     }

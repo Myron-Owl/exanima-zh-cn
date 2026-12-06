@@ -128,6 +128,7 @@ def main():
     (ROOT/'build/preview-coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (out/'ExanimaZh/version.json').write_text(json.dumps({'game_version':'0.9.5.2g','profile':'preview',
         'maintenance_target':'steam-0.9.5.2g-build25803178','menu_art_labels':14,
+        'menu_art_revision':'alpha-clean-1',
         'menu_visual_verified':False,**{k:v for k,v in report.items() if k!='deferred'}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     for name in ('OFL.txt','Latin-OFL.txt','provenance.json'):shutil.copy2(ROOT/'assets/fonts'/name,out/'ExanimaZh/licenses'/name)
     # Preserve the author's release text, including its encoding and line breaks.

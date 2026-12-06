@@ -1,0 +1,27 @@
+Menu edge refinement, 2026-12-06. Built-in image_gen tool; no CLI/API fallback.
+The selected RGBA images are copied byte-for-byte from the generated outputs.
+No Python or manual pixel editing was used. Metadata rectangles are detected from alpha only.
+
+Selected nine-label edit: exec-da93568c-2117-453f-8bff-1f2cf6df9808.png
+Input edit target: menu-zh-metal-v2.png
+Saved as: menu-zh-metal-smooth.png (836 x 1882)
+Exact prompt:
+Use case: precise-object-edit / background-extraction. Edit target: the provided 9-label Chinese metallic game-menu atlas. Fix the edge quality and over-heavy bevel while preserving the exact nine Simplified Chinese labels, their order, Song/Ming serif letter shapes, centered one-column composition, equal character heights, and broad transparent spacing. Exact top-to-bottom text: 开始, 继续, 竞技场, 手册, 设置, 退出, 新建生涯, 练习, 返回. This is a shippable transparent UI sprite atlas, to be displayed with glyphs only 35-50 pixels high. Retain cold dark pewter/silver medieval metal, but reduce bevel depth and highlight contrast by roughly 60%. Use a narrow smooth single bevel, broad calm satin gray faces, short soft dark side shading. Clean, continuous perfectly smooth antialiased outer silhouettes and interior cutouts are the highest priority. Remove ALL existing jagged white/rainbow speckles, dust, bright outline, double rims, halos, sparkles, detached alpha fragments and salt-and-pepper noise from around and inside letters. No grain or tiny pits. Do not trace the old speckled outline: rebuild the clean silhouette. Transparent alpha should transition smoothly over a narrow edge directly to fully zero alpha, with no faint fog or shadow cloud. No checkerboard, matte, background, labels, frame, ornament, glow, outer white stroke, heavy extrusion or added text. Preserve the original aspect ratio approximately 836:1881 and the same nine distinct rows; all strokes completely inside their row. Do not crop any text.
+
+Selected five-label edit: exec-148e305e-d3f9-47f1-9f75-b2d2a24b7be3.png
+Inputs: menu-zh-extra.png (edit target), selected nine-label edit (style reference).
+Saved as: menu-zh-extra-smooth.png (1122 x 1402)
+Exact prompt:
+Use case: precise-object-edit. Image 1 is the EDIT TARGET, a 5-label transparent Chinese menu atlas. Image 2 is the STYLE REFERENCE for a refined shallower and calmer metallic finish. Change only Image 1: keep exact five text labels in one vertical column, same order, letter shapes, character height, positions and approximately 1122x1402 canvas ratio. Exact text from top to bottom: 对战; 新游戏; 弃权; 新手; 专家. Reduce the bevel depth and bright edge contrast by roughly 60%, matching Image 2's calm satin gray metal. Keep silver/pewter medieval Song/Ming typography, coherent solid faces with broad soft upper-left lighting, narrow single bevel and minimal dark side thickness. This atlas will be displayed as small 35-50 pixel text. Most important: CLEAN continuous smooth antialiased outer silhouettes and all interior holes. Remove all old alpha speckles, loose dots, jagged white/rainbow edge pixels, dust, double rims and bright outer outlines. No scratches, grain, pits, particles, bloom, halo, glow, cast shadow or shadow cloud. Outside and between letters should be genuine alpha zero, with a narrow smooth antialias only immediately at the contour; no faint fringe. No background color, no checkerboard, no captions, no additional characters or ornaments. Keep each entire label within its own separated row.
+
+A separate 3x3 candidate was rejected: less consistent metallic finish and more small alpha islands.
+The selected edits reduce but do not eliminate low-alpha fragments. The runtime's menu-only
+alpha-aware mip filtering addresses minification aliasing without changing these source pixels.
+
+Subsequent processing:
+The user explicitly authorized Python alpha-channel-only cleanup. The selected generated PNGs
+above remain unchanged as provenance. Current menu-art.json references new *-alpha-clean.png
+derivatives produced by tools/clean_menu_alpha.py; ALPHA-CLEANUP.json records their hashes and
+parameters. RGB, dimensions and alpha >= 128 are preserved exactly. Runtime upload converts
+each texture level to the game's premultiplied-alpha convention in a temporary copy; disk PNG
+RGB remains unchanged. See docs/MENU_ART.md for runtime evidence and verification limits.

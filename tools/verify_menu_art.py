@@ -44,6 +44,8 @@ def main():
     for name,blob in corruptions.items():run(name,blob,True)
     asset.write_bytes(data)
     report={'passed':True,'cases':len(cases),'sprite_draw_cases':42,'labels':14,'pages':2,
+            'alpha_aware_mip_sample_cases':7,'menu_upload_state_and_fallback_cases':7,
+            'premultiplied_pixel_cases':6,'one_blend_channel_checks':13824,
             'checks':cases,'actual_game_visual_verified':False}
     (out/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
